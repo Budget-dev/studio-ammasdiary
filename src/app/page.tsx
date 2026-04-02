@@ -13,7 +13,7 @@ export default function Home() {
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section - Pushed Up with Custom Banner */}
+        {/* Hero Section */}
         <section className="relative h-[85vh] min-h-[700px] flex items-center overflow-hidden border-b bg-secondary/10">
           <Image 
             src="https://vennky.sirv.com/Spins/ammasdiary/Firefly_Create%20a%20soft%2C%20emotional%20illustration-photo%20of%20an%20Indian%20mother%20sitting%20peacefully%20an%20901268.jpg"
@@ -26,8 +26,8 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background/30" />
           
           <div className="container mx-auto px-4 relative z-10 flex justify-end">
-            {/* Occupies roughly 30-40% of the right side on desktop, full width on mobile */}
-            <div className="max-w-md md:max-w-lg w-full text-right space-y-10 p-8 md:p-16 rounded-[3rem] bg-background/20 backdrop-blur-md border border-white/20 shadow-2xl mr-0">
+            {/* Card is now transparent and text is shortened */}
+            <div className="max-w-md md:max-w-lg w-full text-right space-y-8 p-8 md:p-12 bg-transparent mr-0">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/40 border border-primary/60 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase ml-auto">
                 <Heart className="w-4 h-4 fill-primary-foreground/30" /> The Art of Memory
               </div>
@@ -37,12 +37,12 @@ export default function Home() {
                   Capturing <br /> the <span className="text-gradient italic">legacy.</span>
                 </h1>
                 <p className="text-xl md:text-2xl text-foreground font-bold leading-relaxed ml-auto">
-                  Handcrafted journals for the modern mother. Documenting the quiet, the loud, and everything in between.
+                  Handcrafted journals for the modern mother.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-end pt-6">
-                <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90 rounded-full h-18 px-12 font-black text-xl shadow-2xl group">
+              <div className="flex flex-col sm:flex-row gap-4 justify-end pt-4">
+                <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90 rounded-full h-16 px-10 font-black text-xl shadow-2xl group">
                   <Link href="#catalog" className="flex items-center gap-2">
                     Shop Collection <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
                   </Link>
