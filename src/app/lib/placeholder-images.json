@@ -1,0 +1,41 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "journal-1",
+      "description": "Minimalist Pregnancy Journal",
+      "imageUrl": "https://picsum.photos/seed/journal1/600/800",
+      "imageHint": "pregnancy journal"
+    },
+    {
+      "id": "journal-2",
+      "description": "Baby First Year Memory Book",
+      "imageUrl": "https://picsum.photos/seed/journal2/600/800",
+      "imageHint": "baby book"
+    },
+    {
+      "id": "journal-3",
+      "description": "Modern Keepsake Box",
+      "imageUrl": "https://picsum.photos/seed/journal3/600/800",
+      "imageHint": "keepsake box"
+    },
+    {
+      "id": "journal-4",
+      "description": "Motherhood Journey Diary",
+      "imageUrl": "https://picsum.photos/seed/journal4/600/800",
+      "imageHint": "motherhood diary"
+    },
+    {
+      "id": "journal-5",
+      "description": "Grandparents Memory Journal",
+      "imageUrl": "https://picsum.photos/seed/journal5/600/800",
+      "imageHint": "family journal"
+    },
+    {
+      "id": "journal-6",
+      "description": "Newborn Milestone Cards",
+      "imageUrl": "https://picsum.photos/seed/journal6/600/800",
+      "imageHint": "milestone cards"
+    }
+  ]
+}
