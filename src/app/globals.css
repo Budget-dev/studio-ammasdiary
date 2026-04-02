@@ -1,41 +1,42 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Refined Dusty Baby Pink Palette with Higher Contrast */
-    --background: 350 40% 98%;
-    --foreground: 350 50% 10%; /* Darkened for better readability */
+    /* Refined Dusty Baby Pink Palette with High Contrast */
+    --background: 350 40% 95%;
+    --foreground: 350 50% 12%; /* Darkened for maximum readability */
     
-    --card: 0 0% 100%;
-    --card-foreground: 350 50% 10%;
+    --card: 350 40% 97%;
+    --card-foreground: 350 50% 12%;
     
-    --popover: 0 0% 100%;
-    --popover-foreground: 350 50% 10%;
+    --popover: 350 40% 98%;
+    --popover-foreground: 350 50% 12%;
     
     /* Primary: Soft but deep enough for legibility */
-    --primary: 350 60% 88%;
-    --primary-foreground: 350 50% 15%; /* Darkened for contrast */
+    --primary: 350 60% 85%;
+    --primary-foreground: 350 60% 30%; /* Darker rose for text */
     
     /* Secondary: Lighter accent */
-    --secondary: 350 40% 94%;
-    --secondary-foreground: 350 40% 20%;
+    --secondary: 350 40% 92%;
+    --secondary-foreground: 350 40% 15%;
     
-    --muted: 350 20% 96%;
-    --muted-foreground: 350 30% 35%; /* Darkened for contrast */
+    --muted: 350 20% 90%;
+    --muted-foreground: 350 30% 25%; /* Darkened for contrast */
     
-    --accent: 350 60% 92%;
-    --accent-foreground: 350 50% 15%;
+    --accent: 350 60% 88%;
+    --accent-foreground: 350 50% 12%;
     
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84.2% 40.2%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 350 30% 92%;
-    --input: 350 30% 92%;
-    --ring: 350 60% 88%;
+    --border: 350 30% 85%;
+    --input: 350 30% 85%;
+    --ring: 350 60% 80%;
     
-    --radius: 1.25rem;
+    --radius: 1.5rem;
   }
 }
 
@@ -44,10 +45,10 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground selection:bg-primary/40 antialiased font-body;
+    @apply bg-background text-foreground selection:bg-primary/60 antialiased font-body;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline font-bold tracking-tight text-foreground;
+    @apply font-headline font-black tracking-tighter text-foreground;
   }
 }
 
@@ -56,7 +57,7 @@
 }
 
 .hover-glow:hover {
-  box-shadow: 0 10px 30px -10px rgba(255, 182, 193, 0.4);
+  box-shadow: 0 20px 40px -15px rgba(255, 182, 193, 0.4);
 }
 
 .scrollbar-hide::-webkit-scrollbar {
