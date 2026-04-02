@@ -12,12 +12,12 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-xl">
-      <div className="container mx-auto px-4 h-24 flex items-center justify-between">
+      <div className="container mx-auto px-4 h-20 md:h-24 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-4 group">
           <div className="relative flex items-center justify-center">
             <svg 
-              width="44" 
-              height="44" 
+              width="40" 
+              height="40" 
               viewBox="0 0 100 100" 
               fill="none" 
               xmlns="http://www.w3.org/2000/svg"
@@ -35,8 +35,8 @@ export function Navbar() {
             </svg>
           </div>
           <div className="flex flex-col -space-y-1">
-            <span className="font-headline font-black text-2xl tracking-[0.15em] uppercase text-foreground leading-none">Ammas</span>
-            <span className="font-headline font-light text-sm tracking-[0.4em] uppercase text-primary-foreground/60 ml-0.5">Diary</span>
+            <span className="font-headline font-black text-xl md:text-2xl tracking-[0.15em] uppercase text-foreground leading-none">Ammas</span>
+            <span className="font-headline font-light text-[10px] md:text-sm tracking-[0.4em] uppercase text-primary-foreground/60 ml-0.5">Diary</span>
           </div>
         </Link>
 
@@ -58,8 +58,8 @@ export function Navbar() {
           
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-primary/10">
-                <Menu className="w-8 h-8" />
+              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full hover:bg-primary/10">
+                <Menu className="w-6 h-6" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="bg-background border-l-0 w-full sm:max-w-md p-12">

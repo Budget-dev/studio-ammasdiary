@@ -14,10 +14,10 @@ export default function Home() {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative py-16 md:py-28 lg:py-48 overflow-hidden border-b bg-gradient-to-b from-background to-secondary/30">
+        <section className="relative pt-12 pb-16 md:pt-20 md:pb-28 lg:pt-24 lg:pb-40 overflow-hidden border-b bg-gradient-to-b from-background to-secondary/30">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[800px] h-[300px] md:h-[400px] bg-primary/30 blur-[60px] md:blur-[120px] rounded-full pointer-events-none" />
           <div className="container mx-auto px-4 relative">
-            <div className="max-w-4xl space-y-6 md:space-y-10">
+            <div className="max-w-4xl space-y-6 md:space-y-8">
               <div className="inline-flex items-center gap-2 px-3 md:px-4 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-primary-foreground text-[10px] md:text-xs font-bold tracking-widest uppercase">
                 <Heart className="w-3 md:w-3.5 h-3 md:h-3.5" /> Handcrafted Legacies
               </div>
