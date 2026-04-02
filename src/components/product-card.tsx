@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Product } from "@/lib/data";
@@ -21,10 +22,12 @@ export function ProductCard({ product }: { product: Product }) {
     });
   };
 
+  const hasValidImage = typeof product.imageUrl === 'string' && product.imageUrl.length > 0;
+
   return (
     <div className="group relative flex flex-col bg-card border rounded-2xl overflow-hidden transition-all duration-300 hover:border-primary/50 hover-glow">
       <Link href={`/products/${product.id}`} className="block relative aspect-[3/4] overflow-hidden">
-        {product.imageUrl ? (
+        {hasValidImage ? (
           <Image
             src={product.imageUrl}
             alt={product.name}

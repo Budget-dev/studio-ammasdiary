@@ -1,17 +1,20 @@
+
 import { products } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import { ShoppingBag, ChevronLeft, CheckCircle2, ShieldCheck, Truck, Heart } from "lucide-react";
 import Link from "next/link";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 
-export default function ProductPage({ params }: { params: { id: string } }) {
-  const product = products.find((p) => p.id === params.id);
+export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = products.find((p) => p.id === id);
 
   if (!product) return notFound();
+
+  const hasValidImage = typeof product.imageUrl === 'string' && product.imageUrl.length > 0;
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -27,7 +30,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             {/* Image Gallery */}
             <div className="space-y-6">
               <div className="relative aspect-[3/4] rounded-[2.5rem] overflow-hidden border bg-muted">
-                {product.imageUrl ? (
+                {hasValidImage ? (
                   <Image
                     src={product.imageUrl}
                     alt={product.name}
