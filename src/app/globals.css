@@ -1,30 +1,29 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 240 6% 4%;
-    --foreground: 214 32% 91%;
-    --card: 240 6% 6%;
-    --card-foreground: 214 32% 91%;
-    --popover: 240 6% 4%;
-    --popover-foreground: 214 32% 91%;
-    --primary: 120 100% 50%;
-    --primary-foreground: 240 6% 4%;
-    --secondary: 255 92% 76%;
-    --secondary-foreground: 240 6% 4%;
-    --muted: 240 6% 12%;
-    --muted-foreground: 214 20% 70%;
-    --accent: 240 6% 15%;
-    --accent-foreground: 214 32% 91%;
+    --background: 350 100% 98%;
+    --foreground: 350 40% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 350 40% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 350 40% 20%;
+    --primary: 350 100% 88%;
+    --primary-foreground: 350 40% 30%;
+    --secondary: 350 100% 94%;
+    --secondary-foreground: 350 40% 30%;
+    --muted: 350 30% 95%;
+    --muted-foreground: 350 15% 45%;
+    --accent: 350 100% 92%;
+    --accent-foreground: 350 40% 30%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 214 32% 91%;
-    --border: 240 6% 15%;
-    --input: 240 6% 15%;
-    --ring: 120 100% 50%;
-    --radius: 1rem;
+    --destructive-foreground: 0 0% 98%;
+    --border: 350 30% 90%;
+    --input: 350 30% 90%;
+    --ring: 350 100% 88%;
+    --radius: 1.5rem;
   }
 }
 
@@ -38,9 +37,9 @@
 }
 
 .text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-foreground to-secondary;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-foreground to-primary;
 }
 
 .hover-glow:hover {
-  box-shadow: 0 0 20px rgba(0, 255, 0, 0.15);
+  box-shadow: 0 0 20px rgba(255, 182, 193, 0.4);
 }

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -60,7 +59,7 @@ export default function MarketingTool() {
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto space-y-16">
             <div className="text-center space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-xs font-bold tracking-widest uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/20 border border-secondary/30 text-secondary-foreground text-xs font-bold tracking-widest uppercase">
                 <Sparkles className="w-3 h-3" /> GenAI Marketing Suite
               </div>
               <h1 className="text-5xl md:text-6xl font-headline font-bold tracking-tight">
@@ -72,7 +71,7 @@ export default function MarketingTool() {
             </div>
 
             <div className="grid lg:grid-cols-2 gap-12 items-start">
-              <div className="p-8 rounded-[2.5rem] bg-card border space-y-8">
+              <div className="p-8 rounded-[2.5rem] bg-card border shadow-xl shadow-primary/5 space-y-8">
                 <h3 className="font-bold text-xl flex items-center gap-2">
                   <Terminal className="w-5 h-5 text-primary" /> Configure Parameters
                 </h3>
@@ -80,28 +79,28 @@ export default function MarketingTool() {
                 <form onSubmit={handleGenerate} className="space-y-6">
                   <div className="space-y-2">
                     <Label className="text-[10px] font-bold uppercase tracking-widest ml-1">Product Name</Label>
-                    <Input name="productName" required placeholder="e.g. My First Year Baby Journal" className="bg-muted border-none h-12 rounded-xl" />
+                    <Input name="productName" required placeholder="e.g. My First Year Baby Journal" className="bg-muted/50 border-none h-12 rounded-xl" />
                   </div>
 
                   <div className="space-y-2">
                     <Label className="text-[10px] font-bold uppercase tracking-widest ml-1">Product Type</Label>
-                    <Input name="productType" required placeholder="e.g. memory book" className="bg-muted border-none h-12 rounded-xl" />
+                    <Input name="productType" required placeholder="e.g. memory book" className="bg-muted/50 border-none h-12 rounded-xl" />
                   </div>
 
                   <div className="space-y-2">
                     <Label className="text-[10px] font-bold uppercase tracking-widest ml-1">Target Audience</Label>
-                    <Input name="targetAudience" required placeholder="e.g. new mothers" className="bg-muted border-none h-12 rounded-xl" />
+                    <Input name="targetAudience" required placeholder="e.g. new mothers" className="bg-muted/50 border-none h-12 rounded-xl" />
                   </div>
 
                   <div className="space-y-2">
                     <Label className="text-[10px] font-bold uppercase tracking-widest ml-1">Key Features (comma separated)</Label>
-                    <Textarea name="keyFeatures" required placeholder="e.g. acid-free paper, photo slots, milestone prompts" className="bg-muted border-none rounded-xl min-h-[100px] resize-none" />
+                    <Textarea name="keyFeatures" required placeholder="e.g. acid-free paper, photo slots, milestone prompts" className="bg-muted/50 border-none rounded-xl min-h-[100px] resize-none" />
                   </div>
 
                   <div className="space-y-2">
                     <Label className="text-[10px] font-bold uppercase tracking-widest ml-1">Emotional Tone</Label>
                     <Select name="desiredTone" defaultValue="heartfelt">
-                      <SelectTrigger className="bg-muted border-none h-12 rounded-xl">
+                      <SelectTrigger className="bg-muted/50 border-none h-12 rounded-xl">
                         <SelectValue placeholder="Select tone" />
                       </SelectTrigger>
                       <SelectContent>
@@ -116,7 +115,7 @@ export default function MarketingTool() {
                   <Button 
                     type="submit" 
                     disabled={loading}
-                    className="w-full h-14 rounded-2xl bg-primary text-background hover:bg-primary/90 font-bold text-lg gap-2 mt-4"
+                    className="w-full h-14 rounded-2xl bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-lg gap-2 mt-4"
                   >
                     {loading ? (
                       <RefreshCw className="w-5 h-5 animate-spin" />
@@ -133,7 +132,7 @@ export default function MarketingTool() {
                   <Terminal className="w-5 h-5 text-secondary" /> Output Terminal
                 </h3>
                 
-                <div className="min-h-[400px] bg-black border rounded-[2rem] p-8 relative group">
+                <div className="min-h-[400px] bg-muted/30 border rounded-[2rem] p-8 relative group">
                   {!result && !loading && (
                     <div className="h-full flex flex-col items-center justify-center text-center text-muted-foreground opacity-30 gap-4">
                       <Terminal className="w-16 h-16" />
@@ -153,11 +152,11 @@ export default function MarketingTool() {
                   {result && !loading && (
                     <div className="space-y-6">
                       <div className="flex items-center justify-between mb-8">
-                        <span className="text-[10px] font-bold tracking-[0.3em] text-secondary uppercase">Generation Success</span>
+                        <span className="text-[10px] font-bold tracking-[0.3em] text-secondary-foreground uppercase">Generation Success</span>
                         <Button 
                           variant="ghost" 
                           size="sm" 
-                          className="h-8 rounded-lg bg-muted/50 hover:bg-secondary hover:text-background"
+                          className="h-8 rounded-lg bg-background hover:bg-secondary hover:text-secondary-foreground"
                           onClick={copyToClipboard}
                         >
                           {copied ? <Check className="w-4 h-4 mr-2" /> : <Copy className="w-4 h-4 mr-2" />}
@@ -171,12 +170,12 @@ export default function MarketingTool() {
                   )}
                 </div>
 
-                <div className="p-6 rounded-2xl bg-secondary/5 border border-secondary/10 flex items-start gap-4">
-                  <div className="p-2 rounded-lg bg-secondary/10">
-                    <Sparkles className="w-4 h-4 text-secondary" />
+                <div className="p-6 rounded-2xl bg-secondary/10 border border-secondary/20 flex items-start gap-4">
+                  <div className="p-2 rounded-lg bg-secondary/20">
+                    <Sparkles className="w-4 h-4 text-secondary-foreground" />
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    <span className="text-secondary font-bold">Pro-tip:</span> Use specific key features like "acid-free paper" or "hand-sewn binding" to get more technical yet emotional results that reflect the premium quality of AmmasDiary.
+                    <span className="text-secondary-foreground font-bold">Pro-tip:</span> Use specific key features like "acid-free paper" or "hand-sewn binding" to get more technical yet emotional results that reflect the premium quality of AmmasDiary.
                   </p>
                 </div>
               </div>
