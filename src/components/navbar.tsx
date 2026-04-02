@@ -41,7 +41,7 @@ export function Navbar() {
             </div>
           </div>
           <div className="flex flex-col -space-y-1.5">
-            <span className="font-headline font-black text-xl md:text-2xl tracking-[0.1em] uppercase text-foreground leading-none">Ammas</span>
+            <span className="font-headline font-black text-xl md:text-2xl tracking-[0.1em] uppercase text-foreground leading-none">Amma&apos;s</span>
             <span className="font-headline font-light text-[10px] md:text-[13px] tracking-[0.45em] uppercase text-foreground/80 ml-0.5">Diary</span>
           </div>
         </Link>

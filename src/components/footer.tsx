@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Instagram, Twitter, Mail, ArrowRight } from "lucide-react";
 import { Input } from "./ui/input";
@@ -34,7 +35,7 @@ export function Footer() {
                 </div>
               </div>
               <div className="flex flex-col -space-y-1">
-                <span className="font-headline font-black text-xl md:text-2xl tracking-[0.15em] uppercase text-foreground leading-none">Ammas</span>
+                <span className="font-headline font-black text-xl md:text-2xl tracking-[0.15em] uppercase text-foreground leading-none">Amma&apos;s</span>
                 <span className="font-headline font-light text-[10px] md:text-sm tracking-[0.4em] uppercase text-foreground/70 ml-0.5">Diary</span>
               </div>
             </Link>
@@ -91,7 +92,7 @@ export function Footer() {
         </div>
 
         <div className="w-full h-40 md:h-64 mt-16 md:mt-0 relative">
-          <TextHoverEffect text="AMMAS" />
+          <TextHoverEffect text="AMMA'S" />
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-8 md:pt-16 border-t border-muted gap-6 md:gap-8 text-[8px] md:text-[9px] uppercase tracking-[0.4em] text-foreground/60 font-black text-center md:text-left">

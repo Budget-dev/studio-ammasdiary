@@ -4,7 +4,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'AmmasDiary | Modern Pregnancy & Baby Journals',
+  title: "Amma's Diary | Modern Pregnancy & Baby Journals",
   description: 'Capture the journey of motherhood with our minimalist keepsakes.',
 };
 
