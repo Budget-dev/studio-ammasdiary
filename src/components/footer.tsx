@@ -2,11 +2,14 @@ import Link from "next/link";
 import { Instagram, Twitter, Mail, ArrowRight } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
+import { TextHoverEffect, FooterBackgroundGradient } from "./footer-effects";
 
 export function Footer() {
   return (
-    <footer className="bg-background border-t pt-16 md:pt-32 pb-8 md:pb-16">
-      <div className="container mx-auto px-4">
+    <footer className="relative bg-background border-t pt-16 md:pt-32 pb-8 md:pb-16 overflow-hidden">
+      <FooterBackgroundGradient />
+      
+      <div className="container mx-auto px-4 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 md:gap-20 mb-16 md:mb-32">
           <div className="lg:col-span-5 space-y-6 md:space-y-10">
             <Link href="/" className="flex items-center gap-4 group">
@@ -84,30 +87,10 @@ export function Footer() {
               </Button>
             </div>
           </div>
-          
-          {/* Mobile visible links */}
-          <div className="md:hidden grid grid-cols-2 gap-8 pt-8 border-t border-muted">
-            <div className="space-y-4">
-              <h4 className="font-black uppercase tracking-[0.3em] text-[8px] text-primary">Shop</h4>
-              <ul className="space-y-3 text-[10px] font-black text-foreground/50 uppercase tracking-[0.2em]">
-                {["All Journals", "Pregnancy", "Baby Books"].map((item) => (
-                  <li key={item}><Link href="/">{item}</Link></li>
-                ))}
-              </ul>
-            </div>
-            <div className="space-y-4">
-              <h4 className="font-black uppercase tracking-[0.3em] text-[8px] text-primary">Explore</h4>
-              <ul className="space-y-3 text-[10px] font-black text-foreground/50 uppercase tracking-[0.2em]">
-                {["Our Story", "Stories", "Contact"].map((item) => (
-                  <li key={item}>
-                    <Link href={item === "Our Story" ? "/about" : `/${item.toLowerCase()}`}>
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        </div>
+
+        <div className="w-full h-40 md:h-64 mt-16 md:mt-0 relative">
+          <TextHoverEffect text="AMMAS" />
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-8 md:pt-16 border-t border-muted gap-6 md:gap-8 text-[8px] md:text-[9px] uppercase tracking-[0.4em] text-muted-foreground font-black text-center md:text-left">
