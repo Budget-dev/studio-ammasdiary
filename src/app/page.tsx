@@ -27,17 +27,17 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background/20" />
           
           <div className="container mx-auto px-4 relative z-10 flex justify-end">
-            <div className="max-w-xl w-full text-right space-y-8 p-6 md:p-8 bg-transparent mr-0">
+            <div className="max-w-xl w-full text-right space-y-6 p-6 md:p-8 bg-transparent mr-0">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/30 border border-primary/50 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase ml-auto backdrop-blur-sm">
                 <Heart className="w-4 h-4 fill-primary-foreground/30" /> The Art of Memory
               </div>
               
-              <div className="space-y-6">
-                <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-headline font-black tracking-tighter leading-[1.1] text-foreground">
+              <div className="space-y-4">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-headline font-black tracking-tight leading-[1.1] text-foreground">
                   <span className="text-gradient">అమ్మ డైరీలో</span> <br /> 
                   <span className="italic">ప్రతి క్షణం</span>
                 </h1>
-                <p className="text-xl md:text-2xl text-foreground font-bold leading-relaxed ml-auto max-w-sm">
+                <p className="text-base md:text-lg text-foreground font-bold leading-relaxed ml-auto max-w-xs">
                   Cherishing every chapter of your journey.
                 </p>
               </div>
@@ -45,7 +45,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row gap-4 justify-end pt-4">
                 <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90 rounded-full h-16 px-10 font-black text-xl shadow-2xl group">
                   <Link href="#catalog" className="flex items-center gap-2">
-                    Shop Now <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+                    Save my memories, Amma <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </Button>
               </div>
