@@ -21,9 +21,10 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-10">
-          <Link href="/" className="text-sm font-bold uppercase tracking-widest text-foreground/70 hover:text-primary-foreground transition-colors">Catalog</Link>
-          <Link href="/contact" className="text-sm font-bold uppercase tracking-widest text-foreground/70 hover:text-primary-foreground transition-colors">Contact</Link>
-          <Link href="/marketing-tool" className="text-sm font-bold uppercase tracking-widest text-foreground/70 hover:text-primary-foreground transition-colors">AI Blurb Tool</Link>
+          <Link href="/" className="text-sm font-bold uppercase tracking-widest text-foreground/80 hover:text-primary-foreground transition-colors">Catalog</Link>
+          <Link href="/stories" className="text-sm font-bold uppercase tracking-widest text-foreground/80 hover:text-primary-foreground transition-colors">Stories</Link>
+          <Link href="/about" className="text-sm font-bold uppercase tracking-widest text-foreground/80 hover:text-primary-foreground transition-colors">Our Story</Link>
+          <Link href="/contact" className="text-sm font-bold uppercase tracking-widest text-foreground/80 hover:text-primary-foreground transition-colors">Contact</Link>
         </nav>
 
         <div className="flex items-center gap-4">
@@ -41,8 +42,9 @@ export function Navbar() {
               </SheetHeader>
               <div className="flex flex-col gap-8">
                 <Link onClick={() => setIsOpen(false)} href="/" className="text-2xl font-bold hover:text-primary-foreground">Catalog</Link>
+                <Link onClick={() => setIsOpen(false)} href="/stories" className="text-2xl font-bold hover:text-primary-foreground">Stories</Link>
+                <Link onClick={() => setIsOpen(false)} href="/about" className="text-2xl font-bold hover:text-primary-foreground">Our Story</Link>
                 <Link onClick={() => setIsOpen(false)} href="/contact" className="text-2xl font-bold hover:text-primary-foreground">Contact</Link>
-                <Link onClick={() => setIsOpen(false)} href="/marketing-tool" className="text-2xl font-bold hover:text-primary-foreground">AI Blurb Tool</Link>
               </div>
             </SheetContent>
           </Sheet>
