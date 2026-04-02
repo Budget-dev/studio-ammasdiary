@@ -1,9 +1,8 @@
-
 "use client";
 
 import { Product } from "@/lib/data";
 import { Button } from "./ui/button";
-import { ShoppingBag, ArrowRight } from "lucide-react";
+import { ShoppingBag, ArrowRight, Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/hooks/use-cart";
@@ -25,13 +24,19 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="group relative flex flex-col bg-card border rounded-2xl overflow-hidden transition-all duration-300 hover:border-primary/50 hover-glow">
       <Link href={`/products/${product.id}`} className="block relative aspect-[3/4] overflow-hidden">
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-          data-ai-hint={product.imageHint}
-        />
+        {product.imageUrl ? (
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            data-ai-hint={product.imageHint}
+          />
+        ) : (
+          <div className="w-full h-full bg-muted flex items-center justify-center">
+            <Heart className="w-12 h-12 text-primary/20" />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
           <span className="text-primary flex items-center gap-2 text-sm font-medium">
             View Details <ArrowRight className="w-4 h-4" />

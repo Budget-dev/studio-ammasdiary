@@ -1,11 +1,10 @@
-
 import { products } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ShoppingBag, ChevronLeft, CheckCircle2, ShieldCheck, Truck } from "lucide-react";
+import { ShoppingBag, ChevronLeft, CheckCircle2, ShieldCheck, Truck, Heart } from "lucide-react";
 import Link from "next/link";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 
@@ -28,13 +27,19 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             {/* Image Gallery */}
             <div className="space-y-6">
               <div className="relative aspect-[3/4] rounded-[2.5rem] overflow-hidden border bg-muted">
-                <Image
-                  src={product.imageUrl}
-                  alt={product.name}
-                  fill
-                  className="object-cover"
-                  priority
-                />
+                {product.imageUrl ? (
+                  <Image
+                    src={product.imageUrl}
+                    alt={product.name}
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center">
+                    <Heart className="w-20 h-20 text-primary/10" />
+                  </div>
+                )}
               </div>
               <div className="grid grid-cols-4 gap-4">
                 {[1, 2, 3, 4].map((i) => (
