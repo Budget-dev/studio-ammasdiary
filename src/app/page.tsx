@@ -1,3 +1,4 @@
+
 import { products } from "@/lib/data";
 import { ProductCard } from "@/components/product-card";
 import { Navbar } from "@/components/navbar";
@@ -23,28 +24,28 @@ export default function Home() {
             priority
           />
           {/* Overlay for text visibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background/20" />
           
           <div className="container mx-auto px-4 relative z-10 flex justify-end">
-            {/* Card is now transparent and text is shortened */}
-            <div className="max-w-md md:max-w-lg w-full text-right space-y-8 p-8 md:p-12 bg-transparent mr-0">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/40 border border-primary/60 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase ml-auto">
+            <div className="max-w-xl w-full text-right space-y-8 p-6 md:p-8 bg-transparent mr-0">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/30 border border-primary/50 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase ml-auto backdrop-blur-sm">
                 <Heart className="w-4 h-4 fill-primary-foreground/30" /> The Art of Memory
               </div>
               
               <div className="space-y-6">
-                <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-headline font-black tracking-tighter leading-[0.8] text-foreground">
-                  Capturing <br /> the <span className="text-gradient italic">legacy.</span>
+                <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-headline font-black tracking-tighter leading-[1.1] text-foreground">
+                  <span className="text-gradient">అమ్మ డైరీలో</span> <br /> 
+                  <span className="italic">ప్రతి క్షణం</span>
                 </h1>
-                <p className="text-xl md:text-2xl text-foreground font-bold leading-relaxed ml-auto">
-                  Handcrafted journals for the modern mother.
+                <p className="text-xl md:text-2xl text-foreground font-bold leading-relaxed ml-auto max-w-sm">
+                  Cherishing every chapter of your journey.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-end pt-4">
                 <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90 rounded-full h-16 px-10 font-black text-xl shadow-2xl group">
                   <Link href="#catalog" className="flex items-center gap-2">
-                    Shop Collection <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+                    Shop Now <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </Button>
               </div>
