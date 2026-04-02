@@ -4,29 +4,29 @@
 
 @layer base {
   :root {
-    /* Refined Dusty Baby Pink Palette */
+    /* Refined Dusty Baby Pink Palette with Higher Contrast */
     --background: 350 40% 98%;
-    --foreground: 350 40% 12%;
+    --foreground: 350 50% 10%; /* Darkened for better readability */
     
     --card: 0 0% 100%;
-    --card-foreground: 350 40% 12%;
+    --card-foreground: 350 50% 10%;
     
     --popover: 0 0% 100%;
-    --popover-foreground: 350 40% 12%;
+    --popover-foreground: 350 50% 10%;
     
     /* Primary: Soft but deep enough for legibility */
     --primary: 350 60% 88%;
-    --primary-foreground: 350 40% 20%;
+    --primary-foreground: 350 50% 15%; /* Darkened for contrast */
     
     /* Secondary: Lighter accent */
     --secondary: 350 40% 94%;
-    --secondary-foreground: 350 30% 25%;
+    --secondary-foreground: 350 40% 20%;
     
     --muted: 350 20% 96%;
-    --muted-foreground: 350 20% 45%;
+    --muted-foreground: 350 30% 35%; /* Darkened for contrast */
     
     --accent: 350 60% 92%;
-    --accent-foreground: 350 40% 20%;
+    --accent-foreground: 350 50% 15%;
     
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;

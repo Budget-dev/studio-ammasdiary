@@ -53,11 +53,11 @@ export const TextHoverEffect = ({
         >
           {hovered && (
             <>
-              <stop offset="0%" stopColor="hsl(var(--primary))" />
+              <stop offset="0%" stopColor="hsl(var(--primary-foreground))" />
               <stop offset="25%" stopColor="#f472b6" />
               <stop offset="50%" stopColor="#fb7185" />
               <stop offset="75%" stopColor="#ec4899" />
-              <stop offset="100%" stopColor="hsl(var(--primary-foreground))" />
+              <stop offset="100%" stopColor="hsl(var(--foreground))" />
             </>
           )}
         </linearGradient>
@@ -88,8 +88,8 @@ export const TextHoverEffect = ({
         y="50%"
         textAnchor="middle"
         dominantBaseline="middle"
-        strokeWidth="0.3"
-        className="fill-transparent stroke-primary/20 font-headline text-[90px] font-black"
+        strokeWidth="0.4"
+        className="fill-transparent stroke-foreground/10 font-headline text-[90px] font-black"
         style={{ opacity: hovered ? 0.7 : 0.1 }}
       >
         {text}
@@ -99,8 +99,8 @@ export const TextHoverEffect = ({
         y="50%"
         textAnchor="middle"
         dominantBaseline="middle"
-        strokeWidth="0.3"
-        className="fill-transparent stroke-primary font-headline text-[90px] font-black"
+        strokeWidth="0.4"
+        className="fill-transparent stroke-foreground font-headline text-[90px] font-black"
         initial={{ strokeDashoffset: 1000, strokeDasharray: 1000 }}
         animate={{
           strokeDashoffset: 0,
@@ -119,7 +119,7 @@ export const TextHoverEffect = ({
         textAnchor="middle"
         dominantBaseline="middle"
         stroke="url(#textGradient)"
-        strokeWidth="0.3"
+        strokeWidth="0.4"
         mask="url(#textMask)"
         className="fill-transparent font-headline text-[90px] font-black"
       >
@@ -135,7 +135,7 @@ export const FooterBackgroundGradient = () => {
       className="absolute inset-0 z-0 pointer-events-none"
       style={{
         background:
-          "radial-gradient(125% 125% at 50% 10%, hsl(var(--secondary) / 0.3) 50%, hsl(var(--primary) / 0.1) 100%)",
+          "radial-gradient(125% 125% at 50% 10%, hsl(var(--secondary) / 0.5) 50%, hsl(var(--primary) / 0.2) 100%)",
       }}
     />
   );
