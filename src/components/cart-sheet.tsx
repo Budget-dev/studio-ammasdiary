@@ -18,12 +18,20 @@ export function CartSheet() {
     setMounted(true);
   }, []);
 
+  if (!mounted) {
+    return (
+      <Button variant="ghost" size="icon" className="relative h-10 w-10 rounded-full">
+        <ShoppingBag className="w-6 h-6 text-foreground" />
+      </Button>
+    );
+  }
+
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative hover:bg-primary/20 transition-colors">
+        <Button variant="ghost" size="icon" className="relative h-10 w-10 rounded-full hover:bg-primary/20 transition-colors">
           <ShoppingBag className="w-6 h-6 text-foreground" />
-          {mounted && itemCount > 0 && (
+          {itemCount > 0 && (
             <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary-foreground text-primary text-[10px] font-black flex items-center justify-center animate-in zoom-in shadow-sm border border-primary/20">
               {itemCount}
             </span>
@@ -114,7 +122,7 @@ export function CartSheet() {
             <Button className="w-full h-16 rounded-2xl bg-foreground text-background hover:bg-foreground/90 font-black text-lg uppercase tracking-widest shadow-xl">
               Checkout Now
             </Button>
-            <p className="text-center text-[9px] text-foreground/40 font-black uppercase tracking-[0.3em]">Secure Payment • AmmasDiary Studio</p>
+            <p className="text-center text-[9px] text-foreground/40 font-black uppercase tracking-[0.3em]">Secure Payment • Amma's Diary Studio</p>
           </div>
         )}
       </SheetContent>

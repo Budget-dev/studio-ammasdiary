@@ -18,7 +18,7 @@ export default function Home() {
         <section className="relative h-[85vh] min-h-[700px] flex items-center overflow-hidden border-b bg-secondary/10">
           <Image 
             src="https://vennky.sirv.com/Spins/ammasdiary/Firefly_Create%20a%20soft%2C%20emotional%20illustration-photo%20of%20an%20Indian%20mother%20sitting%20peacefully%20an%20901268.jpg"
-            alt="AmmasDiary - The Heart of Motherhood"
+            alt="Amma's Diary - The Heart of Motherhood"
             fill
             className="object-cover object-left md:object-center"
             priority
@@ -33,7 +33,7 @@ export default function Home() {
               </div>
               
               <div className="space-y-4">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-headline font-black tracking-tight leading-[1.1] text-foreground">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-headline font-black tracking-tight leading-[1.1] text-foreground">
                   <span className="text-gradient">అమ్మ డైరీలో</span> <br /> 
                   <span className="italic">ప్రతి క్షణం</span>
                 </h1>
