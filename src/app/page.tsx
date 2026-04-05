@@ -14,7 +14,7 @@ export default function Home() {
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section - PRESERVED AS PER REQUEST */}
+        {/* Hero Section */}
         <section className="relative h-[85vh] min-h-[700px] flex items-center overflow-hidden border-b bg-secondary/10">
           <Image 
             src="https://vennky.sirv.com/Spins/ammasdiary/Firefly_Create%20a%20soft%2C%20emotional%20illustration-photo%20of%20an%20Indian%20mother%20sitting%20peacefully%20an%20901268.jpg"
@@ -43,8 +43,8 @@ export default function Home() {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-end pt-4">
                 <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90 rounded-full h-16 px-10 font-black text-xl shadow-2xl group">
-                  <Link href="#problem" className="flex items-center gap-2">
-                    Save my memories, Amma <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+                  <Link href="#problem" className="flex items-center gap-2 text-right">
+                    Gift every small moment with your child <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </Button>
               </div>
