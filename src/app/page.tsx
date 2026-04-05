@@ -19,20 +19,20 @@ export default function Home() {
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section - Restored to original with Sirv image and Telugu text */}
+        {/* Hero Section - Restored to original with Sirv image and Telugu text, moved to right, blur removed */}
         <section className="relative h-[90vh] min-h-[750px] flex items-center overflow-hidden border-b bg-secondary/10">
           <Image 
             src="https://vennky.sirv.com/Spins/ammasdiary/Firefly_Create%20a%20soft%2C%20emotional%20illustration-photo%20of%20an%20Indian%20mother%20sitting%20peacefully%20an%20901268.jpg"
             alt="Amma's Diary - The Heart of Motherhood"
             fill
-            className="object-cover object-left md:object-center opacity-90"
+            className="object-cover object-left md:object-center opacity-95"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background/30" />
+          <div className="absolute inset-0 bg-gradient-to-l from-background/40 via-transparent to-transparent" />
           
-          <div className="container mx-auto px-4 relative z-10 flex justify-start items-center h-full">
-            <div className="max-w-2xl text-left space-y-10 p-6 md:p-12 bg-white/10 backdrop-blur-md rounded-[3rem] border border-white/20 transform translate-y-20 animate-in slide-in-from-left duration-1000 -ml-4 md:-ml-8">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/40 border border-primary/60 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase backdrop-blur-sm">
+          <div className="container mx-auto px-4 relative z-10 flex justify-end items-center h-full">
+            <div className="max-w-2xl text-left space-y-10 p-6 md:p-12 bg-white/40 rounded-[3rem] border border-white/40 transform translate-y-20 animate-in slide-in-from-right duration-1000 mr-4 md:mr-8">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/40 border border-primary/60 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase">
                 <Baby className="w-4 h-4" /> A Message for You, Amma
               </div>
               
