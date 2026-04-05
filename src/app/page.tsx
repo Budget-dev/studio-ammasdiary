@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { 
   ArrowRight, Heart, Sparkles, History, Camera, Clock, 
-  ShieldCheck, Quote, Play, Baby, BookOpen, Stethoscope, 
+  ShieldCheck, Baby, BookOpen, Stethoscope, 
   MapPin, Gift, Shirt, PenTool, HelpCircle
 } from "lucide-react";
 import Link from "next/link";
@@ -19,7 +19,7 @@ export default function Home() {
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section */}
+        {/* Hero Section - Restored to original with Sirv image and Telugu text */}
         <section className="relative h-[90vh] min-h-[750px] flex items-center overflow-hidden border-b bg-secondary/10">
           <Image 
             src="https://vennky.sirv.com/Spins/ammasdiary/Firefly_Create%20a%20soft%2C%20emotional%20illustration-photo%20of%20an%20Indian%20mother%20sitting%20peacefully%20an%20901268.jpg"
@@ -31,7 +31,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background/30" />
           
           <div className="container mx-auto px-4 relative z-10 flex justify-start items-center h-full">
-            <div className="max-w-2xl text-left space-y-10 p-6 md:p-12 bg-white/10 backdrop-blur-md rounded-[3rem] border border-white/20 transform translate-y-10 animate-in slide-in-from-left duration-1000">
+            <div className="max-w-2xl text-left space-y-10 p-6 md:p-12 bg-white/10 backdrop-blur-md rounded-[3rem] border border-white/20 transform translate-y-20 animate-in slide-in-from-left duration-1000 -ml-4 md:-ml-8">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/40 border border-primary/60 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase backdrop-blur-sm">
                 <Baby className="w-4 h-4" /> A Message for You, Amma
               </div>
@@ -106,7 +106,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* The Solution - More than just a book */}
+        {/* The Solution - Ecosystem */}
         <section id="ecosystem" className="py-32 bg-white relative">
           <div className="container mx-auto px-4">
             <div className="text-center mb-24 space-y-6">
@@ -227,7 +227,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Instructions: How to Care for the Legacy */}
+        {/* Instructions */}
         <section className="py-32 bg-background border-b">
           <div className="container mx-auto px-4 text-center space-y-16">
             <div className="space-y-4">
@@ -252,7 +252,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Future Emotion Section */}
+        {/* Future Emotion */}
         <section className="py-40 md:py-64 bg-foreground text-background relative overflow-hidden">
           <div className="absolute inset-0 opacity-20">
              <Image 
