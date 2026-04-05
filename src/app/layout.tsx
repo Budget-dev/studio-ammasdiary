@@ -2,6 +2,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import { NewsletterPopup } from "@/components/newsletter-popup";
 
 export const metadata: Metadata = {
   title: "Amma's Diary | Modern Pregnancy & Baby Journals",
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body className="font-body antialiased min-h-screen bg-background">
         {children}
         <Toaster />
+        <NewsletterPopup />
       </body>
     </html>
   );
