@@ -22,26 +22,25 @@ const footerColumns = [
     links: [
       { name: 'Our Story', href: '/about' },
       { name: 'Stories', href: '/stories' },
-      { name: 'Sustainability', href: '#' },
-      { name: 'Journaling Tips', href: '#' },
+      { name: 'Sustainability', href: '/about#sustainability' },
+      { name: 'Journaling Tips', href: '/stories' },
     ],
   },
   {
     title: 'Company',
     links: [
       { name: 'Contact Us', href: '/contact' },
-      { name: 'Shipping Policy', href: '#' },
-      { name: 'Terms of Service', href: '#' },
-      { name: 'Privacy Policy', href: '#' },
+      { name: 'Shipping Policy', href: '/shipping' },
+      { name: 'Terms of Service', href: '/terms' },
+      { name: 'Privacy Policy', href: '/privacy' },
     ],
   },
 ];
 
 const legalLinks = [
-  'Terms of Service',
-  'Privacy Policy',
-  'Cookie Settings',
-  'Accessibility',
+  { name: 'Terms of Service', href: '/terms' },
+  { name: 'Privacy Policy', href: '/privacy' },
+  { name: 'Shipping', href: '/shipping' },
 ];
 
 const socialIcons = [
@@ -77,7 +76,7 @@ export function Footer() {
                 <Input
                   type="email"
                   placeholder="Enter your email"
-                  className="bg-white/50 border-primary/20 h-14 rounded-xl focus-visible:ring-primary px-6"
+                  className="bg-white/50 border-primary/20 h-14 rounded-xl focus-visible:ring-primary px-6 placeholder:text-foreground/30"
                 />
                 <Button className="h-14 rounded-xl bg-primary text-primary-foreground font-black px-8 hover:bg-primary/90 shadow-lg shadow-primary/20">
                   Subscribe Now
@@ -162,13 +161,13 @@ export function Footer() {
             © 2024 Amma&apos;s Diary Studio. Oslo, Norway.
           </p>
           <div className="flex flex-wrap justify-center gap-8">
-            {legalLinks.map((text) => (
+            {legalLinks.map((link) => (
               <Link
-                key={text}
-                href="#"
+                key={link.name}
+                href={link.href}
                 className="text-foreground/40 hover:text-foreground text-[10px] font-black uppercase tracking-[0.2em] transition-colors"
               >
-                {text}
+                {link.name}
               </Link>
             ))}
           </div>
