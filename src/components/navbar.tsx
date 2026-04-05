@@ -21,8 +21,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-primary/20 bg-secondary/95 backdrop-blur-3xl">
       <div className="container mx-auto px-4 h-20 md:h-24 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-4 group">
-          <div className="relative h-14 w-14 md:h-18 md:w-18 transition-transform duration-500 group-hover:scale-105">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="relative h-14 w-14 md:h-16 md:w-16 transition-transform duration-500 group-hover:scale-105">
             <Image
               src="https://vennky.sirv.com/Screenshot%202026-04-05%20171853.png"
               alt="Amma's Diary Logo"
@@ -31,9 +31,12 @@ export function Navbar() {
               priority
             />
           </div>
-          <div className="flex flex-col -space-y-1.5">
-            <span className="font-headline font-black text-xl md:text-3xl tracking-tight uppercase text-foreground leading-none">Amma&apos;s</span>
-            <span className="font-headline font-medium text-[10px] md:text-xs tracking-[0.4em] uppercase text-foreground/60 ml-0.5">Diary</span>
+          <div className="flex flex-col -space-y-1">
+            <h1 className="font-headline font-black text-2xl md:text-4xl tracking-tight text-foreground leading-none flex items-baseline">
+              <span className="text-primary-foreground italic mr-px">A</span>
+              <span>mma&apos;s</span>
+            </h1>
+            <span className="font-body font-bold text-[10px] md:text-xs tracking-[0.4em] uppercase text-foreground/50 ml-1">Diary</span>
           </div>
         </Link>
 

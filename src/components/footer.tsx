@@ -104,7 +104,7 @@ export function Footer() {
         {/* Links Grid */}
         <div className="mb-16 grid grid-cols-2 gap-12 md:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2 lg:col-span-2 space-y-8">
-            <Link href="/" className="flex items-center gap-4 group">
+            <Link href="/" className="flex items-center gap-3 group">
               <div className="relative h-16 w-16 md:h-20 md:w-20 transition-transform duration-500 group-hover:scale-105">
                 <Image
                   src="https://vennky.sirv.com/Screenshot%202026-04-05%20171853.png"
@@ -113,9 +113,12 @@ export function Footer() {
                   className="object-contain"
                 />
               </div>
-              <div className="flex flex-col -space-y-1.5">
-                <span className="font-headline font-black text-xl md:text-3xl tracking-tight uppercase text-foreground leading-none">Amma&apos;s</span>
-                <span className="font-headline font-medium text-[10px] md:text-xs tracking-[0.4em] uppercase text-foreground/60 ml-0.5">Diary</span>
+              <div className="flex flex-col -space-y-1">
+                <h2 className="font-headline font-black text-2xl md:text-4xl tracking-tight text-foreground leading-none flex items-baseline">
+                  <span className="text-primary-foreground italic mr-px">A</span>
+                  <span>mma&apos;s</span>
+                </h2>
+                <span className="font-body font-bold text-[10px] md:text-xs tracking-[0.4em] uppercase text-foreground/50 ml-1">Diary</span>
               </div>
             </Link>
             <p className="text-foreground/60 max-w-xs font-medium leading-relaxed">

@@ -12,7 +12,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['Playfair Display', 'serif'],
         telugu: ['Noto Sans Telugu', 'sans-serif'],
         code: ['JetBrains Mono', 'monospace'],
       },
