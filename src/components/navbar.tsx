@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, ShoppingBag } from "lucide-react";
+import { Menu, ShoppingBag, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useState, useEffect } from "react";
@@ -31,12 +31,13 @@ export function Navbar() {
               priority
             />
           </div>
-          <div className="flex flex-col -space-y-1">
+          <div className="flex flex-col -space-y-1 relative">
             <h1 className="font-headline font-black text-2xl md:text-4xl tracking-tight text-foreground leading-none flex items-baseline">
               <span className="text-primary-foreground italic mr-px">A</span>
               <span>mma&apos;s</span>
             </h1>
             <span className="font-body font-bold text-[10px] md:text-xs tracking-[0.4em] uppercase text-foreground/50 ml-1">Diary</span>
+            <Heart className="absolute -top-1 -right-3 w-3 h-3 text-primary fill-primary animate-pulse opacity-80" />
           </div>
         </Link>
 
@@ -72,7 +73,9 @@ export function Navbar() {
               </SheetTrigger>
               <SheetContent side="right" className="bg-background border-l-0 w-full sm:max-w-md p-10 flex flex-col">
                 <SheetHeader className="mb-12">
-                  <SheetTitle className="text-left font-headline text-5xl font-black uppercase tracking-tighter text-foreground">Menu</SheetTitle>
+                  <SheetTitle className="text-left font-headline text-5xl font-black uppercase tracking-tighter text-foreground flex items-center gap-4">
+                    Menu <Heart className="w-8 h-8 text-primary fill-primary/20" />
+                  </SheetTitle>
                 </SheetHeader>
                 <div className="flex flex-col gap-10">
                   {["Catalog", "Stories", "About Us", "Contact", "Cart"].map((item) => (
@@ -80,14 +83,17 @@ export function Navbar() {
                       key={item}
                       onClick={() => setIsOpen(false)} 
                       href={item === "Catalog" ? "/#catalog" : item === "About Us" ? "/about" : `/${item.toLowerCase().replace(" ", "-")}`} 
-                      className="text-5xl font-black uppercase tracking-tighter text-foreground hover:text-primary-foreground transition-colors"
+                      className="text-5xl font-black uppercase tracking-tighter text-foreground hover:text-primary-foreground transition-colors flex items-center justify-between group"
                     >
                       {item}
+                      <Heart className="w-6 h-6 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                     </Link>
                   ))}
                 </div>
                 <div className="mt-auto pt-10 border-t border-foreground/10 space-y-4">
-                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground/40">Get in touch</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground/40 flex items-center gap-2">
+                    Get in touch <Heart className="w-2 h-2 fill-primary text-primary" />
+                  </p>
                   <p className="text-xl font-bold text-foreground">hello@ammasdiary.com</p>
                 </div>
               </SheetContent>
