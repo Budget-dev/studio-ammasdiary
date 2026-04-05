@@ -26,7 +26,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background/20" />
           
           <div className="container mx-auto px-4 relative z-10 flex justify-end">
-            <div className="max-w-xl w-full text-right space-y-6 p-6 md:p-8 bg-transparent mr-0">
+            <div className="max-w-xl w-full text-right space-y-6 p-6 md:p-8 bg-transparent mr-0 transform translate-y-12">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/30 border border-primary/50 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase ml-auto backdrop-blur-sm">
                 <Heart className="w-4 h-4 fill-primary-foreground/30" /> The Art of Memory
               </div>
