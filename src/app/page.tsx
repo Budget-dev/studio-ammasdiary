@@ -33,7 +33,7 @@ export default function Home() {
               </div>
               
               <div className="space-y-4">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-headline font-black tracking-tight leading-[1.1] text-foreground">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-telugu font-black tracking-tight leading-[1.1] text-foreground">
                   <span className="text-gradient">అమ్మ డైరీలో</span> <br /> 
                   <span className="italic">ప్రతి క్షణం</span>
                 </h1>
@@ -92,7 +92,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-16 left-16 right-16 text-white space-y-4">
                   <span className="text-sm font-black tracking-[0.4em] uppercase opacity-90">Est. 2022</span>
-                  <h3 className="text-5xl font-headline font-black">The Ammas Standard</h3>
+                  <h3 className="text-5xl font-headline font-black">The Amma's Standard</h3>
                   <p className="text-xl opacity-95 leading-relaxed font-bold italic">Hand-sewn to last for generations.</p>
                 </div>
               </div>
