@@ -19,37 +19,43 @@ export default function Home() {
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section - Restored to original with Sirv image and Telugu text, moved to right, blur removed */}
-        <section className="relative h-[90vh] min-h-[750px] flex items-center overflow-hidden border-b bg-secondary/10">
+        {/* Hero Section - Matched to provided image design */}
+        <section className="relative h-[85vh] min-h-[700px] flex items-center overflow-hidden border-b bg-secondary/10">
           <Image 
             src="https://vennky.sirv.com/Spins/ammasdiary/Firefly_Create%20a%20soft%2C%20emotional%20illustration-photo%20of%20an%20Indian%20mother%20sitting%20peacefully%20an%20901268.jpg"
             alt="Amma's Diary - The Heart of Motherhood"
             fill
-            className="object-cover object-left md:object-center opacity-95"
+            className="object-cover object-center"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-l from-background/40 via-transparent to-transparent" />
+          
+          {/* Handwritten Overlay Text */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+            <h2 className="text-[10vw] font-headline italic text-white/40 leading-none text-center">
+              Every little <br /> moment <br /> with Amma
+            </h2>
+          </div>
           
           <div className="container mx-auto px-4 relative z-10 flex justify-end items-center h-full">
-            <div className="max-w-2xl text-left space-y-10 p-6 md:p-12 bg-white/40 rounded-[3rem] border border-white/40 transform translate-y-20 animate-in slide-in-from-right duration-1000 mr-4 md:mr-8">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/40 border border-primary/60 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase">
-                <Baby className="w-4 h-4" /> A Message for You, Amma
+            <div className="max-w-xl flex flex-col items-end text-right space-y-6 md:mr-12">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase">
+                <Heart className="w-3 h-3 fill-primary" /> The Art of Memory
               </div>
               
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <h1 className="text-5xl sm:text-6xl md:text-8xl font-telugu font-black tracking-tight leading-[1] text-foreground">
-                  అమ్మ.. మన కథను <br /> 
-                  లిఖిస్తావా?
+                  అమ్మ డైరీలో <br /> 
+                  ప్రతి క్షణం
                 </h1>
-                <p className="text-xl md:text-2xl text-foreground/90 font-bold leading-relaxed italic">
-                  “I’m listening to your heartbeat, Amma. I can’t wait to hear the stories you’ll write for me.”
+                <p className="text-lg md:text-xl text-foreground font-bold leading-relaxed max-w-sm ml-auto">
+                  Cherishing every chapter of your journey.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-6 pt-4">
-                <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90 rounded-full h-20 px-12 font-black text-2xl shadow-2xl group transition-all">
+              <div className="pt-4">
+                <Button asChild size="lg" className="bg-[#2D1B1E] text-white hover:bg-black rounded-full h-16 px-10 font-bold text-lg shadow-2xl group transition-all">
                   <Link href={`/products/${diary.id}`} className="flex items-center gap-3">
-                    Save my memories, Amma <ArrowRight className="w-7 h-7 group-hover:translate-x-1 transition-transform" />
+                    Save my memories, Amma <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </Button>
               </div>
