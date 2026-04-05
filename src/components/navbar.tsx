@@ -3,15 +3,16 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Menu } from "lucide-react";
+import { Menu, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { CartSheet } from "./cart-sheet";
 import { useState, useEffect } from "react";
+import { useCart } from "@/hooks/use-cart";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const { itemCount } = useCart();
 
   useEffect(() => {
     setMounted(true);
@@ -37,10 +38,10 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-10">
-          {["Catalog", "Stories", "About", "Contact"].map((item) => (
+          {["Catalog", "Stories", "About Us", "Contact"].map((item) => (
             <Link 
               key={item} 
-              href={item === "Catalog" ? "/#catalog" : item === "About" ? "/about" : `/${item.toLowerCase().replace(" ", "-")}`} 
+              href={item === "Catalog" ? "/#catalog" : item === "About Us" ? "/about" : `/${item.toLowerCase().replace(" ", "-")}`} 
               className="text-[11px] font-black uppercase tracking-[0.3em] text-foreground hover:text-primary-foreground transition-all relative group"
             >
               {item}
@@ -50,7 +51,14 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <CartSheet />
+          <Link href="/cart" className="relative group p-2">
+            <ShoppingBag className="w-6 h-6 text-foreground group-hover:text-primary transition-colors" />
+            {mounted && itemCount > 0 && (
+              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary-foreground text-primary text-[10px] font-black flex items-center justify-center animate-in zoom-in shadow-sm border border-primary/20">
+                {itemCount}
+              </span>
+            )}
+          </Link>
           
           {mounted && (
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -64,7 +72,7 @@ export function Navbar() {
                   <SheetTitle className="text-left font-headline text-5xl font-black uppercase tracking-tighter text-foreground">Menu</SheetTitle>
                 </SheetHeader>
                 <div className="flex flex-col gap-10">
-                  {["Catalog", "Stories", "About Us", "Contact"].map((item) => (
+                  {["Catalog", "Stories", "About Us", "Contact", "Cart"].map((item) => (
                     <Link 
                       key={item}
                       onClick={() => setIsOpen(false)} 
