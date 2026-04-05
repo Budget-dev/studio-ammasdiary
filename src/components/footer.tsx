@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Instagram, Twitter, Mail, ArrowRight, Heart } from "lucide-react";
+import { Instagram, Twitter, Mail, Heart } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 
@@ -107,10 +107,10 @@ export function Footer() {
             <Link href="/" className="flex items-center gap-4 group">
               <div className="relative h-16 w-16 md:h-20 md:w-20 transition-transform duration-500 group-hover:scale-105">
                 <Image
-                  src="https://vennky.sirv.com/amma_logo_clean_transparent%20(1).png"
+                  src="https://vennky.sirv.com/Screenshot%202026-04-05%20171853.png"
                   alt="Amma's Diary Logo"
                   fill
-                  className="object-contain brightness-0"
+                  className="object-contain"
                 />
               </div>
               <div className="flex flex-col -space-y-1.5">
