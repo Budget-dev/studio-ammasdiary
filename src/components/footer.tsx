@@ -15,9 +15,9 @@ export function Footer() {
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 md:gap-20 mb-16 md:mb-32">
-          <div className="lg:col-span-5 space-y-6 md:space-y-10">
-            <Link href="/" className="flex items-center gap-4 group">
-              <div className="relative h-12 w-12 md:h-16 md:w-16 transition-transform duration-500 group-hover:scale-105">
+          <div className="lg:col-span-5 space-y-8 md:space-y-12">
+            <Link href="/" className="flex items-center gap-6 group">
+              <div className="relative h-20 w-20 md:h-28 md:w-28 transition-transform duration-500 group-hover:scale-105">
                 <Image
                   src="https://vennky.sirv.com/amma_logo_clean_transparent%20(1).png"
                   alt="Amma's Diary Logo"
@@ -25,9 +25,9 @@ export function Footer() {
                   className="object-contain brightness-0"
                 />
               </div>
-              <div className="flex flex-col -space-y-1">
-                <span className="font-headline font-black text-xl md:text-2xl tracking-tight uppercase text-foreground leading-none">Amma's</span>
-                <span className="font-headline font-medium text-[10px] md:text-sm tracking-[0.3em] uppercase text-foreground/60 ml-0.5">Diary</span>
+              <div className="flex flex-col -space-y-2">
+                <span className="font-headline font-black text-2xl md:text-4xl tracking-tight uppercase text-foreground leading-none">Amma&apos;s</span>
+                <span className="font-headline font-medium text-[12px] md:text-lg tracking-[0.3em] uppercase text-foreground/60 ml-0.5">Diary</span>
               </div>
             </Link>
             <p className="text-foreground/90 text-base md:text-lg leading-relaxed font-medium max-w-md">
@@ -87,7 +87,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-8 md:pt-16 border-t border-muted gap-6 md:gap-8 text-[8px] md:text-[9px] uppercase tracking-[0.4em] text-foreground/60 font-black text-center md:text-left">
-          <p>© 2024 AMMASDIARY STUDIO. OSLO, NORWAY.</p>
+          <p>© 2024 AMMA&apos;S DIARY STUDIO. OSLO, NORWAY.</p>
           <div className="flex gap-8 md:gap-12">
             <Link href="#" className="hover:text-foreground transition-colors">Privacy</Link>
             <Link href="#" className="hover:text-foreground transition-colors">Terms</Link>
