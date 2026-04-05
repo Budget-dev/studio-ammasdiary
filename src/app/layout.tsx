@@ -3,6 +3,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { NewsletterPopup } from "@/components/newsletter-popup";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 
 export const metadata: Metadata = {
   title: "Amma's Diary | Modern Pregnancy & Baby Journals",
@@ -25,6 +26,7 @@ export default function RootLayout({
         {children}
         <Toaster />
         <NewsletterPopup />
+        <WhatsAppButton />
       </body>
     </html>
   );
