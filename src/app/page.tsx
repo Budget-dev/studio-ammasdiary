@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { AddToCartButton } from "@/components/add-to-cart-button";
 
 export default function Home() {
   const diary = products[0];
@@ -19,7 +20,7 @@ export default function Home() {
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section - Matched to provided image design */}
+        {/* Hero Section - Perfectly Matched to Branding */}
         <section className="relative h-[85vh] min-h-[700px] flex items-center overflow-hidden border-b bg-secondary/10">
           <Image 
             src="https://vennky.sirv.com/Spins/ammasdiary/Firefly_Create%20a%20soft%2C%20emotional%20illustration-photo%20of%20an%20Indian%20mother%20sitting%20peacefully%20an%20901268.jpg"
@@ -30,7 +31,7 @@ export default function Home() {
           />
           
           <div className="container mx-auto px-4 relative z-10 flex justify-end items-center h-full">
-            <div className="max-w-xl flex flex-col items-end text-right space-y-6 md:mr-12">
+            <div className="max-w-xl flex flex-col items-end text-right space-y-8 md:mr-12 bg-white/10 backdrop-blur-[2px] p-8 rounded-[3rem]">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase">
                 <Heart className="w-3 h-3 fill-primary" /> The Art of Memory
               </div>
@@ -51,6 +52,76 @@ export default function Home() {
                     Save my memories, Amma <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Product Spotlight - Video & Action Box */}
+        <section id="catalog" className="py-24 bg-background border-b">
+          <div className="container mx-auto px-4">
+            <div className="max-w-6xl mx-auto bg-card border-4 border-primary/10 rounded-[4rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] flex flex-col lg:flex-row items-stretch">
+              {/* Simulated Video Section */}
+              <div className="w-full lg:w-1/2 relative bg-muted group cursor-pointer overflow-hidden min-h-[500px]">
+                <Image 
+                  src={diary.imageUrl} 
+                  alt={diary.name} 
+                  fill 
+                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div className="w-24 h-24 rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center border-2 border-white/50 shadow-2xl">
+                     <div className="w-0 h-0 border-t-[15px] border-t-transparent border-l-[25px] border-l-white border-b-[15px] border-b-transparent ml-2" />
+                  </div>
+                </div>
+                <div className="absolute bottom-10 left-10 bg-primary/90 backdrop-blur-md px-6 py-3 rounded-full text-xs font-black uppercase tracking-widest text-primary-foreground shadow-xl">
+                  Watch the Heirloom Walkthrough
+                </div>
+              </div>
+
+              {/* Product Content Section */}
+              <div className="w-full lg:w-1/2 p-12 md:p-20 flex flex-col justify-center space-y-12">
+                <div className="space-y-6">
+                  <div className="space-y-2">
+                    <span className="text-[10px] font-black uppercase tracking-[0.5em] text-primary">Limited Edition Release</span>
+                    <h2 className="text-4xl md:text-6xl font-headline font-black leading-[0.9] tracking-tighter">
+                      {diary.name}
+                    </h2>
+                  </div>
+                  <p className="text-xl md:text-2xl text-foreground/70 font-medium leading-relaxed italic">
+                    “The first physical home for your child&apos;s story. Hand-bound in Oslo, intended to be read by them on their 18th birthday.”
+                  </p>
+                </div>
+
+                <div className="space-y-8">
+                  <div className="flex items-baseline gap-6">
+                    <span className="text-5xl font-code font-black text-primary">₹{diary.price.toFixed(0)}</span>
+                    <span className="text-xl font-bold text-muted-foreground line-through opacity-40">₹2499</span>
+                  </div>
+                  
+                  <div className="flex flex-col sm:flex-row gap-6">
+                    <div className="flex-[2]">
+                      <AddToCartButton product={diary} />
+                    </div>
+                    <Button asChild variant="outline" className="flex-1 h-20 rounded-[2rem] border-2 border-primary/20 bg-secondary/20 hover:bg-primary/10 font-black text-xs uppercase tracking-[0.2em] transition-all">
+                      <Link href={`/products/${diary.id}`}>View Details</Link>
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="pt-10 border-t border-primary/10 flex items-center gap-6">
+                   <div className="flex -space-x-3">
+                     {[1,2,3].map(i => (
+                       <div key={i} className="w-12 h-12 rounded-full border-4 border-white bg-muted overflow-hidden relative shadow-sm">
+                         <Image src={`https://picsum.photos/seed/mother-story-${i}/100/100`} alt="Mother avatar" fill className="object-cover" />
+                       </div>
+                     ))}
+                   </div>
+                   <div className="space-y-0.5">
+                     <p className="text-sm font-black text-foreground">Join 2,400+ Ammas</p>
+                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Documenting their journey this month</p>
+                   </div>
+                </div>
               </div>
             </div>
           </div>
