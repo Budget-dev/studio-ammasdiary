@@ -15,62 +15,32 @@ export interface Product {
 export const products: Product[] = [
   {
     id: "1",
-    name: "The First Bloom",
-    type: "Pregnancy Journal",
-    price: 45.00,
-    description: "A 40-week guided journal designed to document every flutter, craving, and milestone of your pregnancy. Minimalist layout for maximum emotional clarity.",
-    features: ["Linen hardbound cover", "Acid-free heavy cardstock", "Prompted weekly entries", "Space for ultrasound photos"],
-    imageUrl: PlaceHolderImages.find(img => img.id === "journal-1")?.imageUrl || "https://picsum.photos/seed/fallback1/600/800",
-    imageHint: "pregnancy journal"
+    name: "The Amma's Diary",
+    type: "Premium Baby Journal",
+    price: 999.00,
+    description: "Our signature heirloom journal. Designed for the 40-week journey and the beautiful first year. A place where your raw emotions meet the most precious milestones.",
+    features: ["Hand-bound Linen Cover", "Archival 180GSM Paper", "Pregnancy & First Year Prompts", "Secure Photo Slots"],
+    imageUrl: PlaceHolderImages.find(img => img.id === "journal-1")?.imageUrl || "https://picsum.photos/seed/journal1/600/800",
+    imageHint: "baby journal"
   },
   {
     id: "2",
-    name: "Milestones & Memories",
-    type: "Baby Memory Book",
-    price: 52.00,
-    description: "Capture the entire first year from birth to the first birthday. A legacy piece for your child to cherish forever.",
-    features: ["Gold foil detailing", "Pocket for hospital bands", "Monthly milestone pages", "Family tree section"],
-    imageUrl: PlaceHolderImages.find(img => img.id === "journal-2")?.imageUrl || "https://picsum.photos/seed/fallback2/600/800",
-    imageHint: "baby memory book"
+    name: "First Bloom Bundle",
+    type: "Gift Set",
+    price: 1499.00,
+    description: "The complete set for a new mother. Includes our signature journal, milestone cards, and a velvet-lined keepsake box.",
+    features: ["Signature Journal", "30 Milestone Cards", "Walnut Keepsake Box", "Gift-ready Packaging"],
+    imageUrl: PlaceHolderImages.find(img => img.id === "journal-2")?.imageUrl || "https://picsum.photos/seed/journal2/600/800",
+    imageHint: "baby gift set"
   },
   {
     id: "3",
-    name: "The Heirloom Box",
-    type: "Keepsake Box",
-    price: 89.00,
-    description: "A handcrafted wooden box lined with velvet to store first shoes, locks of hair, and cherished letters.",
-    features: ["Solid walnut wood", "Customizable brass nameplate", "Suede interior", "Magnetic closure"],
-    imageUrl: PlaceHolderImages.find(img => img.id === "journal-3")?.imageUrl || "https://picsum.photos/seed/fallback3/600/800",
-    imageHint: "keepsake box"
-  },
-  {
-    id: "4",
-    name: "Letters to You",
-    type: "Motherhood Diary",
-    price: 38.00,
-    description: "A simple, open-ended journal for writing letters to your child as they grow. No prompts, just your raw emotions.",
-    features: ["Compact size for bedside", "Silky smooth paper", "Ribbon bookmark", "Unlined pages"],
-    imageUrl: PlaceHolderImages.find(img => img.id === "journal-4")?.imageUrl || "https://picsum.photos/seed/fallback4/600/800",
-    imageHint: "motherhood journal"
-  },
-  {
-    id: "5",
-    name: "Generations Told",
-    type: "Family Journal",
-    price: 48.00,
-    description: "A journal for grandparents to share their stories with the newest addition to the family.",
-    features: ["Ancestry prompts", "Vintage-inspired design", "Large readable text", "Photographic corners included"],
-    imageUrl: PlaceHolderImages.find(img => img.id === "journal-5")?.imageUrl || "https://picsum.photos/seed/fallback5/600/800",
-    imageHint: "grandparents book"
-  },
-  {
-    id: "6",
-    name: "Tiny Victories",
-    type: "Milestone Cards",
-    price: 25.00,
-    description: "30 beautifully illustrated cards to photograph beside your baby to mark every 'first' moment.",
-    features: ["Matte anti-glare finish", "Rounded edges for safety", "Gender neutral palette", "Eco-friendly storage pouch"],
-    imageUrl: PlaceHolderImages.find(img => img.id === "journal-6")?.imageUrl || "https://picsum.photos/seed/fallback6/600/800",
-    imageHint: "baby milestone cards"
+    name: "Milestone Cards",
+    type: "Photography Props",
+    price: 499.00,
+    description: "30 beautifully illustrated cards to capture every 'first' moment from birth to the first birthday.",
+    features: ["Matte Anti-glare Finish", "Rounded Safe Edges", "Gender Neutral Design", "Cotton Storage Pouch"],
+    imageUrl: PlaceHolderImages.find(img => img.id === "journal-6")?.imageUrl || "https://picsum.photos/seed/journal6/600/800",
+    imageHint: "milestone cards"
   }
 ];
