@@ -1,14 +1,15 @@
 
 import { products } from "@/lib/data";
-import { ProductCard } from "@/components/product-card";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Heart, Sparkles, History, Camera, Quote, Clock, ShieldCheck } from "lucide-react";
+import { ArrowRight, Heart, Sparkles, History, Camera, Clock, ShieldCheck, Quote, Play } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function Home() {
+  const diary = products[0];
+
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
@@ -26,25 +27,25 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background/20" />
           
           <div className="container mx-auto px-4 relative z-10 flex justify-end">
-            <div className="max-w-xl w-full text-right space-y-6 p-6 md:p-8 bg-transparent mr-0 transform translate-y-12">
+            <div className="max-w-xl w-full text-right space-y-8 p-6 md:p-8 transform translate-y-20">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/30 border border-primary/50 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase ml-auto backdrop-blur-sm">
-                <Heart className="w-4 h-4 fill-primary-foreground/30" /> The Art of Memory
+                <Heart className="w-4 h-4 fill-primary-foreground/30" /> Handcrafted Love
               </div>
               
               <div className="space-y-4">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-telugu font-black tracking-tight leading-[1.1] text-foreground">
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-telugu font-black tracking-tight leading-[1.1] text-foreground">
                   అమ్మ డైరీలో <br /> 
                   ప్రతి క్షణం
                 </h1>
-                <p className="text-base md:text-lg text-foreground font-bold leading-relaxed ml-auto max-w-xs">
-                  Cherishing every chapter of your journey.
+                <p className="text-lg md:text-xl text-foreground/70 font-bold leading-relaxed ml-auto max-w-sm">
+                  The most beautiful story you'll ever write is the one you share with them.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-end pt-4">
-                <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90 rounded-full h-16 px-10 font-black text-xl shadow-2xl group">
-                  <Link href="#problem" className="flex items-center gap-2 text-right">
-                    Gift every small moment with your child <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+                <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90 rounded-full h-20 px-12 font-black text-2xl shadow-2xl group transition-all">
+                  <Link href={`/products/${diary.id}`} className="flex items-center gap-3">
+                    Gift every small moment <ArrowRight className="w-7 h-7 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </Button>
               </div>
@@ -52,68 +53,73 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 2. PROBLEM: Emotional Pain */}
+        {/* Problem Section */}
         <section id="problem" className="py-24 md:py-40 bg-background overflow-hidden relative">
           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 blur-[120px] rounded-full -mr-32 -mt-32" />
           <div className="container mx-auto px-4 relative z-10 text-center space-y-20">
-            <div className="max-w-3xl mx-auto space-y-8">
-              <h2 className="text-4xl md:text-6xl font-headline font-black tracking-tighter leading-tight">
-                “One day… these <span className="text-primary-foreground italic">moments will fade</span>”
+            <div className="max-w-3xl mx-auto space-y-12">
+              <h2 className="text-4xl md:text-7xl font-headline font-black tracking-tighter leading-tight">
+                “One day… these <span className="text-primary-foreground italic underline decoration-primary/30">moments will fade</span>”
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-10">
-                <div className="space-y-4 group">
-                  <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mx-auto group-hover:bg-primary/20 transition-colors">
-                    <Clock className="w-8 h-8 text-foreground/40" />
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pt-10">
+                {[
+                  { icon: Clock, label: "Sleepless nights" },
+                  { icon: Sparkles, label: "The first smile" },
+                  { icon: Heart, label: "Tiny hands" }
+                ].map((item, i) => (
+                  <div key={i} className="space-y-4 group">
+                    <div className="w-20 h-20 rounded-[2rem] bg-muted/50 flex items-center justify-center mx-auto group-hover:bg-primary/20 transition-all group-hover:-translate-y-2">
+                      <item.icon className="w-10 h-10 text-foreground/30" />
+                    </div>
+                    <h4 className="font-bold text-xl">{item.label}</h4>
                   </div>
-                  <h4 className="font-bold text-xl">Sleepless nights</h4>
-                </div>
-                <div className="space-y-4 group">
-                  <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mx-auto group-hover:bg-primary/20 transition-colors">
-                    <Sparkles className="w-8 h-8 text-foreground/40" />
-                  </div>
-                  <h4 className="font-bold text-xl">First smile</h4>
-                </div>
-                <div className="space-y-4 group">
-                  <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mx-auto group-hover:bg-primary/20 transition-colors">
-                    <Heart className="w-8 h-8 text-foreground/40" />
-                  </div>
-                  <h4 className="font-bold text-xl">Tiny hands</h4>
-                </div>
+                ))}
               </div>
-              <p className="text-2xl md:text-3xl font-headline font-bold text-foreground/60 italic pt-10">
-                “But memories fade faster than we think…”
+              <p className="text-2xl md:text-4xl font-headline font-bold text-foreground/40 italic pt-10">
+                “Memories fade faster than we think…”
               </p>
             </div>
           </div>
         </section>
 
-        {/* 3. SOLUTION: Introduce Amma's Diary */}
-        <section className="py-24 md:py-48 bg-secondary/20 border-y relative overflow-hidden">
+        {/* The Masterpiece Catalog Section */}
+        <section id="catalog" className="py-24 md:py-48 bg-secondary/10 border-y relative overflow-hidden">
           <div className="container mx-auto px-4 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 md:gap-32 items-center max-w-7xl mx-auto">
-              <div className="relative aspect-[4/5] rounded-[3.5rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.2)] group">
-                <Image 
-                  src="https://picsum.photos/seed/journal-hero/1000/1200" 
-                  alt="Amma's Diary Journal" 
-                  fill 
-                  className="object-cover transition-transform duration-1000 group-hover:scale-110"
-                  data-ai-hint="beautiful journal"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />
+              <div className="relative group">
+                <div className="absolute -inset-4 bg-primary/20 blur-2xl rounded-[4rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="relative aspect-[4/5] rounded-[3.5rem] overflow-hidden shadow-2xl bg-muted border-8 border-white">
+                  <Image 
+                    src={diary.imageUrl} 
+                    alt={diary.name} 
+                    fill 
+                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/10 flex items-center justify-center group/play cursor-pointer">
+                    <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/40 transition-all group-hover/play:scale-110 group-hover/play:bg-white/40">
+                      <Play className="w-8 h-8 text-white fill-white ml-1" />
+                    </div>
+                    <span className="absolute bottom-10 text-white font-black uppercase tracking-[0.4em] text-xs opacity-60">Watch the Journal Journey</span>
+                  </div>
+                </div>
               </div>
+              
               <div className="space-y-12">
                 <div className="space-y-6">
-                  <span className="text-sm font-black tracking-[0.4em] uppercase text-primary">The Answer</span>
-                  <h2 className="text-5xl md:text-7xl lg:text-8xl font-headline font-black tracking-tighter leading-[0.85]">
+                  <span className="text-sm font-black tracking-[0.5em] uppercase text-primary">The Masterpiece</span>
+                  <h2 className="text-5xl md:text-8xl font-headline font-black tracking-tighter leading-[0.85] text-foreground">
                     So we created <br /> <span className="text-primary-foreground italic">Amma’s Diary.</span>
                   </h2>
                 </div>
-                <p className="text-xl md:text-2xl text-foreground/80 leading-relaxed font-bold">
-                  “A place where every feeling, every milestone, every memory lives forever.”
+                <p className="text-2xl md:text-3xl text-foreground/80 leading-relaxed font-bold italic">
+                  “A place where every feeling, every milestone, and every midnight whisper lives forever.”
                 </p>
-                <div className="flex gap-6">
-                  <Button asChild className="h-18 px-12 rounded-full bg-foreground text-background hover:bg-foreground/90 font-black text-xl shadow-xl">
-                    <Link href="#catalog">Shop the Diary →</Link>
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center gap-4 text-primary font-black uppercase tracking-widest text-sm">
+                    <Sparkles className="w-5 h-5" /> Launch Edition: Only ₹999
+                  </div>
+                  <Button asChild size="lg" className="h-20 px-16 rounded-[2rem] bg-foreground text-background hover:bg-foreground/90 font-black text-2xl shadow-2xl transition-all">
+                    <Link href={`/products/${diary.id}`}>Order the Heirloom →</Link>
                   </Button>
                 </div>
               </div>
@@ -121,137 +127,52 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. WHAT'S INSIDE: Tangible Value */}
-        <section className="py-24 md:py-40 bg-background border-b">
-          <div className="container mx-auto px-4">
-            <div className="text-center max-w-2xl mx-auto mb-20 space-y-6">
-              <h2 className="text-5xl font-headline font-black tracking-tighter">What’s Inside</h2>
-              <p className="text-xl text-muted-foreground font-medium">Carefully designed sections to guide you through the chaos and the beauty.</p>
-            </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                { title: "Pregnancy Journey", desc: "From the first flutter to the delivery room.", icon: History },
-                { title: "First Moments", desc: "Homecoming, the first bath, and quiet snuggles.", icon: Sparkles },
-                { title: "Baby Milestones", desc: "Every roll, crawl, and wobbly first step.", icon: Clock },
-                { title: "Photos & Notes", desc: "Ample space for your letters and keepsakes.", icon: Camera }
-              ].map((item, idx) => (
-                <div key={idx} className="p-8 rounded-[2.5rem] bg-card border hover:border-primary/50 transition-all group">
-                  <div className="w-12 h-12 rounded-2xl bg-secondary/30 flex items-center justify-center mb-6 group-hover:bg-primary/20">
-                    <item.icon className="w-6 h-6 text-foreground/60" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-medium">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 5. FUTURE EMOTION: Power Section */}
-        <section className="py-32 md:py-56 bg-foreground text-background relative overflow-hidden">
+        {/* Future Emotion Section */}
+        <section className="py-40 md:py-64 bg-foreground text-background relative overflow-hidden">
           <div className="absolute inset-0 opacity-20">
              <Image 
                 src="https://picsum.photos/seed/future/1920/1080" 
                 alt="Mother reading with child" 
                 fill 
                 className="object-cover"
-                data-ai-hint="reading together"
+                data-ai-hint="mother child reading"
               />
           </div>
-          <div className="absolute inset-0 bg-black/60" />
-          <div className="container mx-auto px-4 relative z-10 text-center space-y-12">
-            <div className="space-y-6">
-              <h2 className="text-5xl md:text-8xl font-headline font-black tracking-tighter leading-tight">
-                “Imagine 10 <br /> <span className="text-primary italic">years from now…</span>”
-              </h2>
-            </div>
-            <div className="max-w-2xl mx-auto text-xl md:text-3xl font-bold leading-relaxed space-y-8 opacity-90">
-              <p>“Reading this with your child…”</p>
-              <p className="text-primary">“Reliving every moment together.”</p>
-            </div>
-          </div>
-        </section>
-
-        {/* 6 & 7. FEATURES & TESTIMONIALS */}
-        <section className="py-24 md:py-40 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
-              <div className="space-y-12">
-                <h2 className="text-5xl font-headline font-black tracking-tighter">Crafted with Love</h2>
-                <div className="grid gap-8">
-                  {[
-                    { title: "Easy guided prompts", desc: "Never face a blank page." },
-                    { title: "Space for photos", desc: "Archive your favorite visuals." },
-                    { title: "Premium quality", desc: "Archival paper meant to last." },
-                    { title: "Perfect gift", desc: "Arrives in a beautiful heirloom box." }
-                  ].map((feat, i) => (
-                    <div key={i} className="flex gap-6 items-start">
-                      <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
-                        <ShieldCheck className="w-5 h-5 text-primary" />
-                      </div>
-                      <div className="space-y-1">
-                        <h4 className="font-black text-lg">{feat.title}</h4>
-                        <p className="text-muted-foreground text-sm font-medium">{feat.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-12 bg-secondary/10 p-12 md:p-20 rounded-[4rem] border">
-                <Quote className="w-16 h-16 text-primary opacity-30" />
-                <div className="space-y-12 italic">
-                  <div className="space-y-4 border-l-4 border-primary/30 pl-8">
-                    <p className="text-xl md:text-2xl font-bold">“I cried while filling this… it’s the most beautiful way to talk to my baby.”</p>
-                    <span className="text-sm font-black uppercase tracking-widest text-muted-foreground">— Priya, First-time Mom</span>
-                  </div>
-                  <div className="space-y-4 border-l-4 border-primary/30 pl-8">
-                    <p className="text-xl md:text-2xl font-bold">“Best gift for new moms. The quality is just breathtaking.”</p>
-                    <span className="text-sm font-black uppercase tracking-widest text-muted-foreground">— Sarah, Grandparent</span>
-                  </div>
-                </div>
-              </div>
+          <div className="absolute inset-0 bg-black/70" />
+          <div className="container mx-auto px-4 relative z-10 text-center space-y-16">
+            <h2 className="text-5xl md:text-[10rem] font-headline font-black tracking-tighter leading-[0.8] mb-12">
+              Imagine 10 <br /> <span className="text-primary italic">years from now…</span>
+            </h2>
+            <div className="max-w-3xl mx-auto space-y-10">
+              <p className="text-2xl md:text-4xl font-bold leading-relaxed text-background/90 italic">
+                “Reading these pages with your child on their 10th birthday… reliving the first moment you felt them kick.”
+              </p>
+              <div className="w-24 h-1 bg-primary/40 mx-auto" />
+              <p className="text-xl md:text-2xl font-black uppercase tracking-[0.4em] text-primary">
+                Reliving every moment together.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* 8. OFFER & URGENCY */}
-        <section id="catalog" className="py-24 md:py-40 bg-secondary/30 border-y">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-col md:flex-row items-end justify-between gap-10 mb-20">
-              <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-[0.2em] animate-pulse">
-                  Limited first batch available
-                </div>
-                <h2 className="text-5xl md:text-7xl font-headline font-black tracking-tighter">The Launch Collection</h2>
-                <p className="text-xl font-bold text-foreground/60">Starting at only ₹999. Secure yours before we sell out.</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 9. FINAL CTA: Conversion Point */}
-        <section className="py-32 md:py-48 bg-background relative overflow-hidden">
+        {/* Final CTA */}
+        <section className="py-32 md:py-56 bg-background relative overflow-hidden">
           <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-primary/10 to-transparent" />
           <div className="container mx-auto px-4 relative z-10 text-center space-y-12">
-            <div className="space-y-6 max-w-4xl mx-auto">
-              <h2 className="text-5xl md:text-8xl font-headline font-black tracking-tighter leading-tight">
-                Start capturing your <br /> <span className="text-gradient">baby’s story today.</span>
-              </h2>
+            <h2 className="text-5xl md:text-9xl font-headline font-black tracking-tighter leading-[0.85] max-w-5xl mx-auto">
+              Start capturing your <br /> <span className="text-gradient">baby’s story today.</span>
+            </h2>
+            <div className="flex flex-col items-center gap-8 pt-8">
+              <Button asChild size="lg" className="h-24 px-20 rounded-[3rem] bg-foreground text-background hover:bg-foreground/90 font-black text-3xl shadow-2xl group transition-all hover:scale-105">
+                <Link href={`/products/${diary.id}`}>
+                  Order Amma’s Diary →
+                </Link>
+              </Button>
+              <div className="flex gap-12 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">
+                <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4" /> Hand-Bound in Oslo</span>
+                <span className="flex items-center gap-2"><Heart className="w-4 h-4" /> Limited Batch</span>
+              </div>
             </div>
-            <Button asChild size="lg" className="h-20 px-16 rounded-full bg-foreground text-background hover:bg-foreground/90 font-black text-2xl shadow-2xl group transition-all hover:scale-105">
-              <Link href="/products/1">
-                Order Amma’s Diary →
-              </Link>
-            </Button>
-            <p className="text-sm font-black uppercase tracking-[0.4em] text-muted-foreground">Free Shipping Pan-India • Handcrafted in Oslo</p>
           </div>
         </section>
       </main>

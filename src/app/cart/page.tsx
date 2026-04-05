@@ -6,7 +6,7 @@ import { Footer } from "@/components/footer";
 import { useCart } from "@/hooks/use-cart";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { ShoppingBag, Trash2, Plus, Minus, Heart, ArrowRight, Sparkles, History } from "lucide-react";
+import { ShoppingBag, Trash2, Plus, Minus, Heart, ArrowRight, Sparkles, History, Quote } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
@@ -27,95 +27,96 @@ export default function CartPage() {
       
       <main className="flex-1">
         {/* Emotional Header */}
-        <section className="py-20 bg-secondary/10 border-b">
-          <div className="container mx-auto px-4 text-center space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground text-xs font-black tracking-widest uppercase">
-              <Heart className="w-3 h-3 fill-primary" /> Your Journey Starts Here
+        <section className="py-24 bg-secondary/10 border-b relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 blur-3xl rounded-full -mr-20 -mt-20 opacity-50" />
+          <div className="container mx-auto px-4 text-center space-y-8 relative z-10">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground text-xs font-black tracking-widest uppercase">
+              <Heart className="w-4 h-4 fill-primary" /> Your Journey Starts Here
             </div>
-            <h1 className="text-5xl md:text-7xl font-headline font-black tracking-tighter">
-              The Best Gift for <span className="text-gradient">Your Child.</span>
+            <h1 className="text-6xl md:text-8xl font-headline font-black tracking-tighter leading-tight">
+              The Best Gift for <br /><span className="text-gradient">Your Child.</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-bold">
-              Every little kick, every midnight whisper, and the pure joy of the 9-month journey.
+            <p className="text-2xl text-muted-foreground max-w-2xl mx-auto font-bold italic leading-relaxed">
+              “Every midnight whisper and the pure joy of the 40-week journey… all coming home to Amma's Diary.”
             </p>
           </div>
         </section>
 
-        <div className="container mx-auto px-4 py-16">
-          <div className="grid lg:grid-cols-12 gap-16 items-start">
+        <div className="container mx-auto px-4 py-20">
+          <div className="grid lg:grid-cols-12 gap-20 items-start">
             
-            {/* Cart Items Section */}
-            <div className="lg:col-span-7 space-y-12">
+            {/* Cart Items & Story Section */}
+            <div className="lg:col-span-7 space-y-20">
               {cart.length === 0 ? (
-                <div className="py-20 text-center space-y-8 bg-card border rounded-[3rem]">
-                  <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center mx-auto">
-                    <ShoppingBag className="w-10 h-10 text-foreground/20" />
+                <div className="py-32 text-center space-y-10 bg-card border rounded-[4rem] shadow-xl">
+                  <div className="w-32 h-32 rounded-full bg-muted flex items-center justify-center mx-auto">
+                    <ShoppingBag className="w-12 h-12 text-foreground/10" />
                   </div>
-                  <div className="space-y-2">
-                    <h2 className="text-3xl font-black">Your bag is empty</h2>
-                    <p className="text-muted-foreground font-medium italic">“The most beautiful stories are yet to be written.”</p>
+                  <div className="space-y-4">
+                    <h2 className="text-4xl font-black tracking-tighter uppercase">Your bag is empty</h2>
+                    <p className="text-xl text-muted-foreground font-bold italic">“The most beautiful stories are yet to be written.”</p>
                   </div>
-                  <Button asChild className="h-14 px-10 rounded-full bg-foreground text-background hover:bg-foreground/90 font-black">
-                    <Link href="/#catalog">Browse the Collection</Link>
+                  <Button asChild className="h-20 px-16 rounded-[2.5rem] bg-foreground text-background hover:bg-foreground/90 font-black text-2xl uppercase tracking-widest shadow-2xl transition-all">
+                    <Link href="/">Browse the Collection</Link>
                   </Button>
                 </div>
               ) : (
-                <div className="space-y-8">
+                <div className="space-y-12">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-3xl font-black tracking-tighter uppercase">Items to Treasure ({itemCount})</h2>
-                    <Button variant="ghost" asChild className="text-xs font-black uppercase tracking-widest opacity-60 hover:opacity-100">
+                    <h2 className="text-4xl font-black tracking-tighter uppercase">Items to Treasure ({itemCount})</h2>
+                    <Button variant="ghost" asChild className="text-xs font-black uppercase tracking-[0.3em] opacity-40 hover:opacity-100 transition-opacity">
                        <Link href="/#catalog">Add More Memories +</Link>
                     </Button>
                   </div>
                   
-                  <div className="grid gap-8">
+                  <div className="grid gap-10">
                     {cart.map((item) => (
-                      <div key={item.id} className="flex flex-col sm:flex-row gap-6 p-6 bg-card border rounded-[2.5rem] group hover:border-primary/50 transition-all">
-                        <div className="relative w-full sm:w-40 aspect-square rounded-2xl overflow-hidden bg-muted shrink-0">
+                      <div key={item.id} className="flex flex-col sm:flex-row gap-8 p-8 bg-card border-2 border-transparent hover:border-primary/30 rounded-[3rem] transition-all duration-500 shadow-sm hover:shadow-xl">
+                        <div className="relative w-full sm:w-56 aspect-[4/5] rounded-[2rem] overflow-hidden bg-muted shrink-0 border-4 border-white shadow-lg">
                           <Image
                             src={item.imageUrl}
                             alt={item.name}
                             fill
-                            className="object-cover transition-transform duration-700 group-hover:scale-105"
+                            className="object-cover"
                           />
                         </div>
-                        <div className="flex-1 flex flex-col justify-between py-2">
+                        <div className="flex-1 flex flex-col justify-between py-4">
                           <div className="flex justify-between items-start">
-                            <div className="space-y-1">
-                              <p className="text-[10px] font-black uppercase tracking-widest text-primary-foreground">{item.type}</p>
-                              <h3 className="text-2xl font-black leading-none">{item.name}</h3>
+                            <div className="space-y-2">
+                              <p className="text-xs font-black uppercase tracking-[0.3em] text-primary">{item.type}</p>
+                              <h3 className="text-4xl font-black tracking-tighter leading-none">{item.name}</h3>
                             </div>
                             <Button 
                               variant="ghost" 
                               size="icon" 
-                              className="text-foreground/20 hover:text-destructive hover:bg-destructive/10"
+                              className="w-12 h-12 text-foreground/10 hover:text-destructive hover:bg-destructive/10 rounded-full"
                               onClick={() => removeFromCart(item.id)}
                             >
-                              <Trash2 className="w-5 h-5" />
+                              <Trash2 className="w-6 h-6" />
                             </Button>
                           </div>
                           
-                          <div className="flex items-center justify-between mt-6">
-                            <div className="flex items-center border rounded-xl bg-secondary/30 p-1">
+                          <div className="flex items-center justify-between mt-10">
+                            <div className="flex items-center border-2 rounded-2xl bg-secondary/30 p-2">
                               <Button 
                                 variant="ghost" 
                                 size="icon" 
-                                className="w-8 h-8 hover:bg-primary/20"
+                                className="w-10 h-10 hover:bg-primary/20 rounded-xl"
                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
                               >
-                                <Minus className="w-4 h-4" />
+                                <Minus className="w-5 h-5" />
                               </Button>
-                              <span className="text-sm font-black px-4">{item.quantity}</span>
+                              <span className="text-xl font-black px-6">{item.quantity}</span>
                               <Button 
                                 variant="ghost" 
                                 size="icon" 
-                                className="w-8 h-8 hover:bg-primary/20"
+                                className="w-10 h-10 hover:bg-primary/20 rounded-xl"
                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
                               >
-                                <Plus className="w-4 h-4" />
+                                <Plus className="w-5 h-5" />
                               </Button>
                             </div>
-                            <p className="text-xl font-black font-code">₹{(item.price * item.quantity).toFixed(0)}</p>
+                            <p className="text-3xl font-black font-code text-primary">₹{(item.price * item.quantity).toFixed(0)}</p>
                           </div>
                         </div>
                       </div>
@@ -125,93 +126,99 @@ export default function CartPage() {
               )}
 
               {/* Emotional Story Blocks */}
-              <div className="space-y-12 pt-10">
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden group">
-                    <Image 
-                      src="https://picsum.photos/seed/pregnancy1/800/1000" 
-                      alt="The journey" 
-                      fill 
-                      className="object-cover"
-                      data-ai-hint="pregnant woman"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-10">
-                      <p className="text-white text-2xl font-black italic">“Every little leg hit to your stomach is a signal of life.”</p>
-                    </div>
-                  </div>
-                  <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden group">
-                    <Image 
-                      src="https://picsum.photos/seed/pregnancy2/800/1000" 
-                      alt="The bonding" 
-                      fill 
-                      className="object-cover"
-                      data-ai-hint="baby hand"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-10">
-                      <p className="text-white text-2xl font-black italic">“From conceiving to 9 months… document every feeling.”</p>
-                    </div>
+              <div className="space-y-20 pt-10">
+                <div className="p-16 rounded-[4rem] bg-secondary/10 border-4 border-primary/5 text-center space-y-10 relative overflow-hidden group">
+                  <div className="absolute top-0 left-0 w-full h-full bg-primary/5 scale-x-0 group-hover:scale-x-100 transition-transform duration-1000 origin-left" />
+                  <div className="relative z-10 space-y-8">
+                    <Quote className="w-20 h-20 text-primary mx-auto opacity-20" />
+                    <h3 className="text-5xl font-headline font-black tracking-tighter leading-tight">Every little leg hit is <br />a Signal of Life.</h3>
+                    <p className="text-2xl text-muted-foreground font-bold leading-relaxed italic max-w-2xl mx-auto">
+                      “From conceiving to 9 months… document every feeling, every midnight craving, and the first time you felt them move. They'll thank you for it one day.”
+                    </p>
                   </div>
                 </div>
-                
-                <div className="p-10 md:p-16 rounded-[4rem] bg-secondary/10 border text-center space-y-6">
-                  <Sparkles className="w-12 h-12 text-primary mx-auto" />
-                  <h3 className="text-3xl md:text-4xl font-headline font-black tracking-tight">Don&apos;t Let the Magic Fade</h3>
-                  <p className="text-lg text-muted-foreground font-medium leading-relaxed italic">
-                    “The 40 weeks that change your life forever deserve more than just a digital memory. They deserve a home in Amma&apos;s Diary.”
-                  </p>
+
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="relative aspect-[4/5] rounded-[3.5rem] overflow-hidden group shadow-2xl">
+                    <Image 
+                      src="https://picsum.photos/seed/pregnancy-cart-1/800/1000" 
+                      alt="The journey" 
+                      fill 
+                      className="object-cover transition-transform duration-1000 group-hover:scale-110"
+                      data-ai-hint="pregnant belly"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-12">
+                      <p className="text-white text-3xl font-black leading-tight italic">“Write down the first time you knew.”</p>
+                    </div>
+                  </div>
+                  <div className="relative aspect-[4/5] rounded-[3.5rem] overflow-hidden group shadow-2xl">
+                    <Image 
+                      src="https://picsum.photos/seed/pregnancy-cart-2/800/1000" 
+                      alt="The bonding" 
+                      fill 
+                      className="object-cover transition-transform duration-1000 group-hover:scale-110"
+                      data-ai-hint="baby ultrasound"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-12">
+                      <p className="text-white text-3xl font-black leading-tight italic">“Capture the 40 weeks that change your life.”</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Summary Section */}
-            <div className="lg:col-span-5 sticky top-32 space-y-8">
-              <div className="bg-foreground text-background p-10 md:p-14 rounded-[4rem] shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-10 opacity-10 pointer-events-none">
-                  <History className="w-40 h-40" />
+            <div className="lg:col-span-5 sticky top-32 space-y-10">
+              <div className="bg-foreground text-background p-12 md:p-16 rounded-[4rem] shadow-2xl relative overflow-hidden group">
+                <div className="absolute -top-10 -right-10 opacity-5 group-hover:opacity-10 transition-opacity">
+                  <History className="w-64 h-64" />
                 </div>
                 
-                <div className="relative z-10 space-y-10">
-                  <h3 className="text-3xl font-black tracking-tighter uppercase">Order Summary</h3>
+                <div className="relative z-10 space-y-12">
+                  <div className="space-y-2">
+                    <h3 className="text-4xl font-black tracking-tighter uppercase">Checkout</h3>
+                    <p className="text-xs font-bold uppercase tracking-[0.4em] opacity-40">Your child's future heirloom</p>
+                  </div>
                   
-                  <div className="space-y-6">
-                    <div className="flex justify-between items-center opacity-70">
-                      <span className="text-xs font-black uppercase tracking-widest">Subtotal</span>
-                      <span className="text-lg font-black font-code">₹{total.toFixed(0)}</span>
+                  <div className="space-y-8">
+                    <div className="flex justify-between items-center opacity-60">
+                      <span className="text-xs font-black uppercase tracking-[0.3em]">Subtotal</span>
+                      <span className="text-xl font-black font-code">₹{total.toFixed(0)}</span>
                     </div>
-                    <div className="flex justify-between items-center opacity-70">
-                      <span className="text-xs font-black uppercase tracking-widest">Shipping</span>
-                      <span className="text-xs font-black uppercase tracking-widest text-primary">FREE</span>
+                    <div className="flex justify-between items-center opacity-60">
+                      <span className="text-xs font-black uppercase tracking-[0.3em]">Shipping</span>
+                      <span className="text-sm font-black uppercase tracking-[0.3em] text-primary">FREE</span>
                     </div>
-                    <Separator className="bg-background/20" />
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm font-black uppercase tracking-[0.3em]">Total</span>
-                      <span className="text-5xl font-black font-code text-primary">₹{total.toFixed(0)}</span>
+                    <Separator className="bg-background/10" />
+                    <div className="flex justify-between items-center pt-2">
+                      <span className="text-sm font-black uppercase tracking-[0.4em]">Total to invest</span>
+                      <span className="text-6xl font-black font-code text-primary">₹{total.toFixed(0)}</span>
                     </div>
                   </div>
 
-                  <div className="space-y-4 pt-6">
-                    <Button className="w-full h-20 rounded-[2rem] bg-primary text-primary-foreground hover:bg-primary/90 font-black text-2xl uppercase tracking-tighter group">
-                      Confirm Legacy <ArrowRight className="ml-2 w-6 h-6 group-hover:translate-x-2 transition-transform" />
+                  <div className="space-y-6 pt-10">
+                    <Button className="w-full h-24 rounded-[2.5rem] bg-primary text-primary-foreground hover:bg-primary/90 font-black text-3xl uppercase tracking-tighter group shadow-xl">
+                      Confirm Legacy <ArrowRight className="ml-4 w-8 h-8 group-hover:translate-x-3 transition-transform" />
                     </Button>
-                    <p className="text-center text-[10px] font-black uppercase tracking-[0.4em] opacity-40">Handcrafted in Oslo • Secure Checkout</p>
+                    <div className="flex flex-col items-center gap-2 opacity-30">
+                      <p className="text-[10px] font-black uppercase tracking-[0.5em]">Handcrafted in Oslo • Secure Checkout</p>
+                      <Sparkles className="w-4 h-4 animate-pulse" />
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Trust Section */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-6 rounded-[2rem] border bg-card text-center space-y-3">
-                   <div className="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center mx-auto">
-                     <Heart className="w-5 h-5 text-foreground/40" />
-                   </div>
-                   <h4 className="font-black text-xs uppercase tracking-widest">Gift of Love</h4>
-                </div>
-                <div className="p-6 rounded-[2rem] border bg-card text-center space-y-3">
-                   <div className="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center mx-auto">
-                     <History className="w-5 h-5 text-foreground/40" />
-                   </div>
-                   <h4 className="font-black text-xs uppercase tracking-widest">Archival Quality</h4>
-                </div>
+              {/* Trust & Emotional Hook */}
+              <div className="p-10 rounded-[3rem] border bg-card text-center space-y-6 shadow-sm">
+                 <div className="w-16 h-16 rounded-full bg-secondary/50 flex items-center justify-center mx-auto">
+                   <Heart className="w-8 h-8 text-primary" />
+                 </div>
+                 <div className="space-y-2">
+                   <h4 className="font-black text-sm uppercase tracking-[0.3em]">A Lifetime of Meaning</h4>
+                   <p className="text-xs text-muted-foreground font-medium leading-relaxed italic">
+                     “Ten years from now, when you're reading this with your child, you'll be glad you took this moment.”
+                   </p>
+                 </div>
               </div>
             </div>
           </div>
