@@ -29,13 +29,6 @@ export default function Home() {
             priority
           />
           
-          {/* Handwritten Overlay Text */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-            <h2 className="text-[10vw] font-headline italic text-white/40 leading-none text-center">
-              Every little <br /> moment <br /> with Amma
-            </h2>
-          </div>
-          
           <div className="container mx-auto px-4 relative z-10 flex justify-end items-center h-full">
             <div className="max-w-xl flex flex-col items-end text-right space-y-6 md:mr-12">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase">
@@ -290,7 +283,7 @@ export default function Home() {
         <section className="py-32 md:py-56 bg-background relative overflow-hidden">
           <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-primary/10 to-transparent" />
           <div className="container mx-auto px-4 relative z-10 text-center space-y-12">
-            <h2 className="text-5xl md:text-9xl font-headline font-black tracking-tighter leading-[0.85] max-w-5xl mx-auto">
+            <h2 className="text-5xl md:text-9xl font-headline font-black tracking-tighter leading-0.85 max-w-5xl mx-auto">
               Start capturing our <br /> <span className="text-gradient">story today.</span>
             </h2>
             <div className="flex flex-col items-center gap-8 pt-8">
