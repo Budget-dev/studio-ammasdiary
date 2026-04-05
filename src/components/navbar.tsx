@@ -19,7 +19,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-3xl">
+    <header className="sticky top-0 z-50 w-full border-b border-primary/20 bg-secondary/90 backdrop-blur-3xl">
       <div className="container mx-auto px-4 h-20 md:h-24 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-4 group">
           <div className="relative h-14 w-14 md:h-18 md:w-18 transition-transform duration-500 group-hover:scale-105">
