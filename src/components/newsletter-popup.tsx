@@ -56,7 +56,7 @@ export function NewsletterPopup() {
             {/* Close Button */}
             <button 
               onClick={handleClose}
-              className="absolute top-6 right-6 z-10 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:scale-110 transition-transform shadow-lg"
+              className="absolute top-6 right-6 z-20 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:scale-110 transition-transform shadow-lg"
             >
               <X className="w-5 h-5" />
             </button>
@@ -118,20 +118,17 @@ export function NewsletterPopup() {
               </div>
             </div>
 
-            {/* Right Image Placeholder (Waiting for your image) */}
-            <div className="flex-1 bg-primary/5 relative overflow-hidden hidden md:block">
-              <div className="absolute inset-0 flex items-center justify-center p-10">
-                <div className="w-full h-full rounded-[3rem] border-2 border-dashed border-primary/20 flex flex-col items-center justify-center text-center space-y-4 bg-white/30 backdrop-blur-sm">
-                  <Heart className="w-12 h-12 text-primary/20" />
-                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary/40 px-6 leading-relaxed">
-                    Image reserved for your emotional mother-child visual
-                  </p>
-                </div>
-              </div>
-              
-              {/* Decorative Blobs */}
-              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/20 blur-[60px] rounded-full" />
-              <div className="absolute top-20 -left-10 w-32 h-32 bg-secondary/30 blur-[50px] rounded-full" />
+            {/* Right Video Section */}
+            <div className="flex-1 relative overflow-hidden hidden md:block bg-muted">
+              <video 
+                src="https://vennky.sirv.com/Firefly%2010-second%20cinematic%204K%20advertisement%20of%20a%20premium%20Indian%20motherhood%20product%20-Amma%E2%80%99s%20Diary-._.mp4"
+                className="absolute inset-0 w-full h-full object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+              <div className="absolute inset-0 bg-gradient-to-l from-black/20 via-transparent to-transparent" />
             </div>
           </motion.div>
         </div>
