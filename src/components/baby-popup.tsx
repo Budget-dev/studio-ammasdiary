@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -32,7 +33,7 @@ export function BabyPopup({ isOpen, onClose }: BabyPopupProps) {
             {/* Cinematic Video Header */}
             <div className="relative aspect-video w-full bg-muted">
               <video 
-                src="https://vennky.sirv.com/Firefly%20Create%20a%2010-second%20ultra%20cinematic%20high-budget%204K%20advertisement%20video%20of%20an%20Indian%20pregnant%20%20(1).mp4"
+                src="https://vennky.sirv.com/Firefly%2010-second%20cinematic%204K%20advertisement%20of%20a%20premium%20Indian%20motherhood%20product%20-Amma%E2%80%99s%20Diary-._.mp4"
                 className="w-full h-full object-cover"
                 autoPlay
                 loop

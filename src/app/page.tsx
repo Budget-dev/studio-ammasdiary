@@ -20,7 +20,7 @@ export default function Home() {
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section - Perfectly Matched to Branding */}
+        {/* Hero Section - Restored with original image and right-aligned text */}
         <section className="relative h-[85vh] min-h-[700px] flex items-center overflow-hidden border-b bg-secondary/10">
           <Image 
             src="https://vennky.sirv.com/Spins/ammasdiary/Firefly_Create%20a%20soft%2C%20emotional%20illustration-photo%20of%20an%20Indian%20mother%20sitting%20peacefully%20an%20901268.jpg"
@@ -61,19 +61,17 @@ export default function Home() {
         <section id="catalog" className="py-24 bg-background border-b">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto bg-card border-4 border-primary/10 rounded-[4rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] flex flex-col lg:flex-row items-stretch">
-              {/* Simulated Video Section */}
+              {/* Cinematic Video Section */}
               <div className="w-full lg:w-1/2 relative bg-muted group cursor-pointer overflow-hidden min-h-[500px]">
-                <Image 
-                  src={diary.imageUrl} 
-                  alt={diary.name} 
-                  fill 
-                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                <video 
+                  src="https://vennky.sirv.com/Firefly%2010-second%20cinematic%204K%20advertisement%20of%20a%20premium%20Indian%20motherhood%20product%20-Amma%E2%80%99s%20Diary-._.mp4"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
                 />
-                <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  <div className="w-24 h-24 rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center border-2 border-white/50 shadow-2xl">
-                     <div className="w-0 h-0 border-t-[15px] border-t-transparent border-l-[25px] border-l-white border-b-[15px] border-b-transparent ml-2" />
-                  </div>
-                </div>
+                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
                 <div className="absolute bottom-10 left-10 bg-primary/90 backdrop-blur-md px-6 py-3 rounded-full text-xs font-black uppercase tracking-widest text-primary-foreground shadow-xl">
                   Watch the Heirloom Walkthrough
                 </div>
@@ -145,7 +143,7 @@ export default function Home() {
             
             <div className="mt-16 max-w-5xl mx-auto rounded-[3rem] overflow-hidden border-8 border-white shadow-2xl bg-muted aspect-video relative group">
                <video 
-                 src="https://vennky.sirv.com/Firefly%20Create%20a%2010-second%20ultra%20cinematic%20high-budget%204K%20advertisement%20video%20of%20an%20Indian%20pregnant%20%20(1).mp4"
+                 src="https://vennky.sirv.com/Firefly%2010-second%20cinematic%204K%20advertisement%20of%20a%20premium%20Indian%20motherhood%20product%20-Amma%E2%80%99s%20Diary-._.mp4"
                  className="w-full h-full object-cover"
                  autoPlay
                  loop

@@ -22,12 +22,19 @@ export function ProductCard({ product }: { product: Product }) {
     });
   };
 
-  const hasValidImage = typeof product.imageUrl === 'string' && product.imageUrl.length > 0;
-
   return (
     <div className="group relative flex flex-col bg-card border rounded-[2rem] overflow-hidden transition-all duration-500 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
-      <Link href={`/products/${product.id}`} className="block relative aspect-[4/5] overflow-hidden">
-        {hasValidImage ? (
+      <Link href={`/products/${product.id}`} className="block relative aspect-[4/5] overflow-hidden bg-muted">
+        {product.videoUrl ? (
+          <video
+            src={product.videoUrl}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+          />
+        ) : product.imageUrl ? (
           <Image
             src={product.imageUrl}
             alt={product.name}
@@ -36,7 +43,7 @@ export function ProductCard({ product }: { product: Product }) {
             data-ai-hint={product.imageHint}
           />
         ) : (
-          <div className="w-full h-full bg-muted flex items-center justify-center">
+          <div className="w-full h-full flex items-center justify-center">
             <Heart className="w-12 h-12 text-primary/20" />
           </div>
         )}

@@ -8,6 +8,7 @@ export interface Product {
   features: string[];
   imageUrl: string;
   imageHint: string;
+  videoUrl?: string;
 }
 
 export const products: Product[] = [
@@ -25,6 +26,7 @@ export const products: Product[] = [
       "Dedicated Ultrasound Pockets"
     ],
     imageUrl: "https://vennky.sirv.com/ChatGPT%20Image%20Apr%205%2C%202026%2C%2005_27_45%20PM.png",
-    imageHint: "premium motherhood journal"
+    imageHint: "premium motherhood journal",
+    videoUrl: "https://vennky.sirv.com/Firefly%2010-second%20cinematic%204K%20advertisement%20of%20a%20premium%20Indian%20motherhood%20product%20-Amma%E2%80%99s%20Diary-._.mp4"
   }
 ];
