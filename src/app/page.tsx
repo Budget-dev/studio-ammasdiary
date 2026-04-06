@@ -31,7 +31,7 @@ export default function Home() {
           />
           
           <div className="container mx-auto px-4 relative z-10 flex justify-end items-center h-full">
-            <div className="max-w-xl flex flex-col items-end text-right space-y-8 md:mr-12 bg-white/10 backdrop-blur-[2px] p-8 rounded-[3rem]">
+            <div className="max-w-xl flex flex-col items-end text-right space-y-8 md:mr-12 p-8">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground text-[10px] md:text-xs font-black tracking-widest uppercase">
                 <Heart className="w-3 h-3 fill-primary" /> The Art of Memory
               </div>
@@ -141,6 +141,18 @@ export default function Home() {
               <p className="text-2xl md:text-3xl text-foreground/70 font-medium italic leading-relaxed">
                 “From the moment you knew I was here, to the first time you felt me move—every kick is my way of saying hi. I want to know what you felt, what you dreamed, and how much you loved me before we even met.”
               </p>
+            </div>
+            
+            <div className="mt-16 max-w-5xl mx-auto rounded-[3rem] overflow-hidden border-8 border-white shadow-2xl bg-muted aspect-video relative group">
+               <video 
+                 src="https://vennky.sirv.com/Firefly%20Create%20a%2010-second%20ultra%20cinematic%20high-budget%204K%20advertisement%20video%20of%20an%20Indian%20pregnant%20%20(1).mp4"
+                 className="w-full h-full object-cover"
+                 autoPlay
+                 loop
+                 muted
+                 playsInline
+               />
+               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             </div>
           </div>
         </section>
